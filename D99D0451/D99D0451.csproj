@@ -1,0 +1,385 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0C391952-7F59-402F-813D-5DA7870F3FDB}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Lemon3</RootNamespace>
+    <AssemblyName>D99D0451</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>C:\LEMON3_V50\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>C:\LEMON3_V50\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>C:\LEMON3\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="D99D0041, Version=5.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\LEMON3_V50\D99D0041.dll</HintPath>
+    </Reference>
+    <Reference Include="D99D0051, Version=5.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\LEMON3_V50\D99D0051.dll</HintPath>
+    </Reference>
+    <Reference Include="D99D0151, Version=4.10.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\LEMON3_V50\D99D0151.dll</HintPath>
+    </Reference>
+    <Reference Include="D99D0251, Version=4.10.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\LEMON3_V50\D99D0251.dll</HintPath>
+    </Reference>
+    <Reference Include="D99D0751, Version=4.10.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\LEMON3_V50\D99D0751.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Data.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Docs.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Mvvm.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Office.v17.1.Core, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.PivotGrid.v17.1.Core, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Printing.v17.1.Core, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Spreadsheet.v17.1.Core, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Core.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Docking.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Grid.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Grid.v17.1.Core, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Layout.v17.1.Core, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.LayoutControl.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.PivotGrid.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Printing.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1, Version=17.1.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\LEMON3\DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WindowsFormsIntegration" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controls\DevExp\L3Button.cs" />
+    <Compile Include="Controls\DevExp\L3CheckBox.cs" />
+    <Compile Include="Controls\DevExp\L3CheckEdit.cs" />
+    <Compile Include="Controls\DevExp\L3Control.cs" />
+    <Compile Include="Controls\DevExp\L3CreateColumnsForGridControl.cs" />
+    <Compile Include="Controls\DevExp\L3DockLayoutManager.cs" />
+    <Compile Include="Controls\DevExp\L3EditorLocalizer.cs" />
+    <Compile Include="Controls\DevExp\L3DataSource.cs" />
+    <Compile Include="Controls\DevExp\L3DateEdit.cs" />
+    <Compile Include="Controls\DevExp\L3F12.cs" />
+    <Compile Include="Controls\DevExp\L3GridControl.cs" />
+    <Compile Include="Controls\DevExp\L3GridControlLocalizer.cs" />
+    <Compile Include="Controls\DevExp\L3GridControlTrigger.cs" />
+    <Compile Include="Controls\DevExp\L3GroupBox.cs" />
+    <Compile Include="Controls\DevExp\L3Label.cs" />
+    <Compile Include="Controls\DevExp\L3LookUpEdit.cs" />
+    <Compile Include="Controls\DevExp\L3LookUpEditProcessNewValue.cs" />
+    <Compile Include="Controls\DevExp\L3LookUpEditSettings.cs" />
+    <Compile Include="Controls\DevExp\L3Page.cs" />
+    <Compile Include="Controls\DevExp\L3PivotGridControl.cs" />
+    <Compile Include="Controls\DevExp\L3RadioButton.cs" />
+    <Compile Include="Controls\DevExp\L3TabControl.cs" />
+    <Compile Include="Controls\DevExp\Layout\L3LayoutDynamic.cs" />
+    <Compile Include="Controls\DevExp\Layout\L3SetLanguageForLayoutDynamic.cs" />
+    <Compile Include="Controls\DevExp\Layout\L3SetValueForLayoutDynamic.cs" />
+    <Compile Include="Controls\DevExp\Private\Class1.cs" />
+    <Compile Include="Controls\DevExp\Private\L3RowNumberConverter.cs" />
+    <Compile Include="Controls\DevExp\L3SetCaptionColumn.cs" />
+    <Compile Include="Controls\DevExp\L3SimpleButton.cs" />
+    <Compile Include="Controls\DevExp\L3SpinEdit.cs" />
+    <Compile Include="Controls\DevExp\L3SpinEditSettings.cs" />
+    <Compile Include="Controls\DevExp\L3TextEditSettings.cs" />
+    <Compile Include="Controls\DevExp\L3UserControl.cs" />
+    <Compile Include="Controls\DevExp\L3Window.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Controls\DevExp\L3NumberFormat.cs" />
+    <Compile Include="Controls\DevExp\L3TextBlock.cs" />
+    <Compile Include="Controls\DevExp\L3WpfConst.cs" />
+    <Compile Include="Forms\D91F6666.xaml.cs">
+      <DependentUpon>D91F6666.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\D99F6666.xaml.cs">
+      <DependentUpon>D99F6666.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Documents\Excel\L3ExportExcel.cs" />
+    <Compile Include="Controls\DevExp\L3TextEdit.cs" />
+    <Compile Include="Forms\D99D6665.xaml.cs">
+      <DependentUpon>D99D6665.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\D99F0005.xaml.cs">
+      <DependentUpon>D99F0005.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\D99F2220.xaml.cs">
+      <DependentUpon>D99F2220.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\D99F6667.xaml.cs">
+      <DependentUpon>D99F6667.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ExportExcelNew.xaml.cs">
+      <DependentUpon>ExportExcelNew.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SetNameBandUserControl.xaml.cs">
+      <DependentUpon>SetNameBandUserControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="LoadFN\L3AnalysisID.cs" />
+    <Compile Include="LoadFN\L3CreateIGEVoucherNo.cs" />
+    <Compile Include="LoadFN\L3CurrencyID.cs" />
+    <Compile Include="LoadFN\L3IGEMethodID.cs" />
+    <Compile Include="LoadFN\L3SpecificationID.cs" />
+    <Compile Include="LoadFN\L3VoucherTypeID.cs" />
+    <Compile Include="LoadGeneral\L3DivisionID.cs" />
+    <Compile Include="LoadGeneral\L3EmployeeID.cs" />
+    <Compile Include="LoadGeneral\L3LoadGeneral.cs" />
+    <Compile Include="LoadGeneral\L3ProjectTask.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Styles\L3MergedStylesExtension.cs" />
+    <Compile Include="Styles\L3Styles.cs" />
+    <Compile Include="Templates\L3HelpDataTemplate.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\add.ico" />
+    <Resource Include="Bitmaps\ICONS\delete.ico" />
+    <Resource Include="Bitmaps\ICONS\ListAll.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Forms\D91F6666.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\D99F6666.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\D99D6665.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\D99F0005.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\D99F2220.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Forms\D99F6667.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Forms\ExportExcelNew.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Forms\SetNameBandUserControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Styles\Lemon3Style.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Templates\Lemon3Templates.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Licenses.licx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Save.png" />
+    <Resource Include="Bitmaps\ICONS\SaveAndClose.png" />
+    <Resource Include="Bitmaps\ICONS\SaveAndNew.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Filter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Approve.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Close.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\view.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Print.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Print16x16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\PivotGrid.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Calculate.png" />
+    <Resource Include="Bitmaps\ICONS\Refresh.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\copy.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Edit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Info.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\ExportToExcel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\edit.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\ImportData.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\ExportExcelDirect.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\ViewDetail.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Apply.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\CancelApprove.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\New.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Restore.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\AddGroup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Rename.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\GroupedList.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\ExportToExcelOut.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\ExportDataScript.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\EditVoucher.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\EditOther.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\find.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\ImportData.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\ListAll.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\LockVoucher.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\PrintReport.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\ShowDetail.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\SysInfo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\view.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\add.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\approve.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\CancelVoucher.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\copy.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\delete.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Expand.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Bitmaps\ICONS\Collapse.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

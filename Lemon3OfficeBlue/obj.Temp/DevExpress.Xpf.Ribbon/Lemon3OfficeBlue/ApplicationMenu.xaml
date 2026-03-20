@@ -1,0 +1,80 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxrt="http://schemas.devexpress.com/winfx/2008/xaml/ribbon/themekeys" xmlns:interop="clr-namespace:System.Windows.Interop;assembly=PresentationFramework" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <ControlTemplate x:Key="{dxrt:RibbonThemeKey ResourceKey=ApplicationMenuBackgroundTemplate}" TargetType="{x:Type ContentControl}">
+        <dx:DXBorder Background="#FFFFFFFF" cs:Name="Border_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;3;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonThemeKey ResourceKey=ApplicationMenuBarControlBorderTemplate2007}" TargetType="{x:Type ContentControl}">
+        <Grid SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;6;10">
+            <dx:DXBorder x:Name="Shadow" Background="#FF000000" Margin="3,3,0,0" CornerRadius="3" Opacity="0.1" cs:Name="Border_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;7;14" />
+            <dx:DXBorder x:Name="Border" Background="#FF8492A6" Margin="0,0,3,3" cs:Name="Border_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;8;14">
+                <Grid Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;9;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" MinHeight="22" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <dx:DXBorder x:Name="Header" BorderThickness="0,1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;14;22">
+                        <dx:DXBorder.BorderBrush>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0527">
+                                <GradientStop Color="#FFE1EDFA" Offset="0" cs:Name="GradientStop_0001" />
+                                <GradientStop Color="#FF94ADCC" Offset="1" cs:Name="GradientStop_0002" />
+                            </LinearGradientBrush>
+                        </dx:DXBorder.BorderBrush>
+                        <dx:DXBorder.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0528">
+                                <GradientStop Color="#FFF6FBFF" Offset="0" cs:Name="GradientStop_0003" />
+                                <GradientStop Color="#FFDCE6F4" Offset="1" cs:Name="GradientStop_0004" />
+                                <GradientStop Color="#FFE7EEF8" Offset="0.5" cs:Name="GradientStop_0005" />
+                                <GradientStop Color="#FFDCE6F4" Offset="0.5" cs:Name="GradientStop_0006" />
+                            </LinearGradientBrush>
+                        </dx:DXBorder.Background>
+                    </dx:DXBorder>
+                    <dx:DXBorder Background="#FFFFFFFF" Grid.Row="1" cs:Name="Border_0004" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;30;22">
+                        <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;31;26" />
+                    </dx:DXBorder>
+                </Grid>
+            </dx:DXBorder>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=(interop:BrowserInteropHelper.IsBrowserHosted)}" Value="True">
+                <Setter Property="Visibility" TargetName="Shadow" Value="Collapsed" />
+                <Setter Property="Margin" TargetName="Border" Value="0" />
+                <Setter Property="CornerRadius" TargetName="Border" Value="0" />
+                <Setter Property="CornerRadius" TargetName="Header" Value="0" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonThemeKey ResourceKey=ApplicationMenuBottomPaneTemplate}" TargetType="{x:Type ContentControl}">
+        <dx:DXBorder x:Name="Footer" BorderBrush="#FFD5DEE8" BorderThickness="0,1,0,0" cs:Name="Border_0005" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;46;10">
+            <dx:DXBorder.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0529">
+                    <GradientStop Color="#FFF6FBFF" Offset="0" cs:Name="GradientStop_0007" />
+                    <GradientStop Color="#FFE3EBFA" Offset="1" cs:Name="GradientStop_0008" />
+                </LinearGradientBrush>
+            </dx:DXBorder.Background>
+            <ContentPresenter Margin="2" HorizontalAlignment="Right" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;53;14" />
+        </dx:DXBorder>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonThemeKey ResourceKey=ApplicationMenuRightPaneTemplate}" TargetType="{x:Type ContentControl}">
+        <dx:DXBorder Background="#FFFFFFFF" BorderBrush="#FFC0C3C6" BorderThickness="1,0,0,0" HorizontalAlignment="Stretch" cs:Name="Border_0007" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;57;10">
+            <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;58;14" />
+        </dx:DXBorder>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonThemeKey ResourceKey=ApplicationMenuContentControlBorderTemplate}" TargetType="{x:Type ContentControl}">
+        <Grid SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;62;10">
+            <dx:DXBorder Background="#FFFFCC00" BorderBrush="#FFFFCC00" BorderThickness="0,1,0,0" cs:Name="Border_0009" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;63;14">
+                <dx:DXBorder.OpacityMask>
+                    <LinearGradientBrush EndPoint="1,0.5" StartPoint="0,0.5" cs:Name="LinearGradientBrush_0530">
+                        <GradientStop Color="#FF000000" Offset="0" cs:Name="GradientStop_0009" />
+                        <GradientStop Color="#00000000" Offset="1" cs:Name="GradientStop_0010" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.OpacityMask>
+            </dx:DXBorder>
+            <ContentPresenter Content="{TemplateBinding Content}" Margin="0,2,0,0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;71;14" />
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonThemeKey ResourceKey=ApplicationMenuBarControlBorderTemplate2010}" TargetType="{x:Type ContentControl}">
+        <ContentControl Template="{DynamicResource {dxrt:RibbonThemeKey ResourceKey=ApplicationMenuBarControlBorderTemplate2007}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;75;10">
+            <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\ApplicationMenu.xaml;76;14" />
+        </ContentControl>
+    </ControlTemplate>
+    <SolidColorBrush x:Key="{dxrt:RibbonThemeKey ResourceKey=ApplicationMenuRightPaneForeground}" Color="#FF333333" cs:Name="SolidColorBrush_0001" />
+</ResourceDictionary>

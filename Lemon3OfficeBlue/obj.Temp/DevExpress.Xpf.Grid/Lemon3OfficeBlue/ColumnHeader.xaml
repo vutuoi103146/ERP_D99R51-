@@ -1,0 +1,156 @@
+<ResourceDictionary mc:Ignorable="cs PresentationOptions" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid" xmlns:dxgt="http://schemas.devexpress.com/winfx/2008/xaml/grid/themekeys" xmlns:dxght="clr-namespace:DevExpress.Xpf.Grid.HitTest;assembly=DevExpress.Xpf.Grid.v17.1" xmlns:dxcn="clr-namespace:DevExpress.Xpf.Core.Native;assembly=DevExpress.Xpf.Core.v17.1" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:PresentationOptions="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options" xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <SolidColorBrush x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=HeadersVerticalLineBrush}" Color="#FF849DBD" cs:Name="SolidColorBrush_0001" />
+    <SolidColorBrush x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=HeaderCaptionForeground}" Color="#FF1E395B" cs:Name="SolidColorBrush_0002" />
+    <SolidColorBrush x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=GroupHeaderCaptionForeground}" Color="#FF1E395B" cs:Name="SolidColorBrush_0003" />
+    <dxcore_unique_xmlns:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    <dxcore_unique_xmlns:BoolToVisibilityInverseConverter x:Key="BoolToVisibilityInverseConverter" />
+    <ControlTemplate x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=SortArrowUpTemplate}">
+        <StackPanel VerticalAlignment="Center" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;8;10">
+            <dx:DXBorder x:Name="SortBySummaryIndicator" Background="#FF849DBD" Margin="0,0,0,1" Width="8" Height="1" Visibility="{Binding IsSortedBySummary, Converter={StaticResource BooleanToVisibilityConverter}}" cs:Name="Border_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;9;14" />
+            <Path Stretch="Fill" Fill="#FF515D7A" Data="F1 M 692,437L 700,437L 696,433L 692,437 Z" Height="4" Width="8" cs:Name="Path_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;10;14" />
+        </StackPanel>
+    </ControlTemplate>
+    <Style x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=SortArrowUpStyle}" TargetType="{x:Type Control}">
+        <Setter Property="Width" Value="12" />
+        <Setter Property="Margin" Value="2,0,-1,1" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+    <ControlTemplate x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=SortArrowDownTemplate}">
+        <StackPanel VerticalAlignment="Center" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;19;10">
+            <Path Stretch="Fill" Fill="#FF515D7A" Data="F1 M 692,427L 700,427L 696,431L 692,427 Z" Height="4" Width="8" cs:Name="Path_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;20;14" />
+            <dx:DXBorder x:Name="SortBySummaryIndicator" Background="#FF849DBD" Margin="0,1,0,0" Width="8" Height="1" Visibility="{Binding IsSortedBySummary, Converter={StaticResource BooleanToVisibilityConverter}}" cs:Name="Border_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;21;14" />
+        </StackPanel>
+    </ControlTemplate>
+    <Style x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=SortArrowDownStyle}" TargetType="{x:Type Control}">
+        <Setter Property="Width" Value="12" />
+        <Setter Property="Margin" Value="2,0,-1,0" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+    <sys:Double x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=SortIndicatorWidth}">12</sys:Double>
+    <Thickness x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=SortIndicatorUpMargin}">4,0,-1,1</Thickness>
+    <Thickness x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=SortIndicatorDownMargin}">4,0,-1,0</Thickness>
+    <Style x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=HeaderCustomizationAreaStyle}" TargetType="{x:Type ContentPresenter}" />
+    <Style x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=CaptionToArrowIndentBorderStyle}" TargetType="{x:Type Border}">
+        <Setter Property="Width" Value="15" />
+    </Style>
+    <SolidColorBrush x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=BorderBrush}" Color="#FF849DBD" cs:Name="Border_0003" PresentationOptions:Freeze="True" />
+    <LinearGradientBrush x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=Background}" EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0440" PresentationOptions:Freeze="True">
+        <GradientStop Color="#FFEFF5FB" Offset="0" cs:Name="GradientStop_0001" />
+        <GradientStop Color="#FFE1EDFA" Offset="1" cs:Name="GradientStop_0002" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=BackgroundMouseOver}" EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0442" PresentationOptions:Freeze="True">
+        <GradientStop Color="#FFEFF5FB" Offset="0" cs:Name="GradientStop_0005" />
+        <GradientStop Color="#FFE1EDFA" Offset="1" cs:Name="GradientStop_0006" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=BackgroundPressed}" EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0441" PresentationOptions:Freeze="True">
+        <GradientStop Color="#FFE1EDFA" Offset="0" cs:Name="GradientStop_0003" />
+        <GradientStop Color="#FFEFF5FB" Offset="1" cs:Name="GradientStop_0004" />
+    </LinearGradientBrush>
+    <Thickness x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=ContentMargin}">4,3,5,4</Thickness>
+    <Thickness x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=CheckBoxSelectorMargin}">-4,-3,-5,-4</Thickness>
+    <ControlTemplate x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=ControlTemplate}" TargetType="{x:Type dxg:GridColumnHeaderBase}">
+        <dxg:ColumnHeaderDockPanel x:Name="PART_LayoutPanel" ContentMargin="{StaticResource {dxgt:GridColumnHeaderThemeKey ResourceKey=ContentMargin}}">
+            <dx:DXBorder x:Name="PART_Border" BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}}" Background="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" BorderThickness="0,0,1,1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;53;14" />
+        </dxg:ColumnHeaderDockPanel>
+        <ControlTemplate.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="HasRightSibling" Value="True" />
+                    <Condition Property="HasLeftSibling" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="BorderThickness" Value="1,0,1,1" TargetName="PART_Border" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="HasRightSibling" Value="True" />
+                    <Condition Property="HasLeftSibling" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter Property="BorderThickness" Value="0,0,1,1" TargetName="PART_Border" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="HasRightSibling" Value="False" />
+                    <Condition Property="HasLeftSibling" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="BorderThickness" Value="1,0,0,1" TargetName="PART_Border" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="HasRightSibling" Value="False" />
+                    <Condition Property="HasLeftSibling" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter Property="BorderThickness" Value="0,0,0,1" TargetName="PART_Border" />
+            </MultiTrigger>
+            <Trigger Property="ColumnPosition" Value="Standalone">
+                <Setter Property="ContentMargin" Value="5,4" TargetName="PART_LayoutPanel" />
+                <Setter Property="BorderThickness" TargetName="PART_Border" Value="1" />
+            </Trigger>
+            <Trigger Property="ColumnPosition" Value="Right">
+                <Setter Property="BorderThickness" TargetName="PART_Border" Value="1,0,0,1" />
+            </Trigger>
+            <Trigger Property="dxg:ColumnBase.HeaderPresenterType" Value="GroupPanel">
+                <Setter Property="Margin" TargetName="PART_Border">
+                    <Setter.Value>
+                        <Binding Path="(dxg:GridColumn.MergeWithPreviousGroup)">
+                            <Binding.Converter>
+                                <dxcore_unique_xmlns:BoolToObjectConverter FalseValue="2,0" TrueValue="-3,0,2,0" />
+                            </Binding.Converter>
+                        </Binding>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="ContentMargin" Value="7,4" TargetName="PART_LayoutPanel" />
+                <Setter Property="Margin" TargetName="PART_LayoutPanel">
+                    <Setter.Value>
+                        <Binding Path="(dxg:GridColumn.GroupLevel)">
+                            <Binding.Converter>
+                                <dxg:GroupPanelPaddingConverter Offset="5" />
+                            </Binding.Converter>
+                        </Binding>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="VerticalAlignment" Value="Top" TargetName="PART_LayoutPanel" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=ColumnFilterTemplate}" TargetType="{x:Type ToggleButton}">
+        <Grid Background="Transparent" Margin="0,-2,0,0" Width="13" Height="13" cs:Name="Grid_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;116;10">
+            <Path Stretch="Fill" Fill="#FF515D7A" Data="F1 M 1296.5,759C 1298.43,759 1300,759.896 1300,761.014L 1300,762L 1297,765L 1297,768L 1296,768L 1296,765L 1293,762L 1293,761C 1293,759.896 1294.57,759 1296.5,759 Z M 1296.5,760C 1295.12,760 1294,760.448 1294,761C 1294,761.552 1295.12,762 1296.5,762C 1297.88,762 1299,761.552 1299,761C 1299,760.448 1297.88,760 1296.5,760 Z" Width="7" Height="9" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding IsMouseOver, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityInverseConverter}}" cs:Name="Path_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;117;14">
+                <Path.Opacity>
+                    <Binding Path="IsChecked" RelativeSource="{RelativeSource TemplatedParent}">
+                        <Binding.Converter>
+                            <dxcore_unique_xmlns:BoolToVisibilityViaOpacityConverter Invert="True" />
+                        </Binding.Converter>
+                    </Binding>
+                </Path.Opacity>
+            </Path>
+            <Path Stretch="Fill" Fill="#FFEB8900" Data="F1 M 1296.5,759C 1298.43,759 1300,759.896 1300,761.014L 1300,762L 1297,765L 1297,768L 1296,768L 1296,765L 1293,762L 1293,761C 1293,759.896 1294.57,759 1296.5,759 Z M 1296.5,760C 1295.12,760 1294,760.448 1294,761C 1294,761.552 1295.12,762 1296.5,762C 1297.88,762 1299,761.552 1299,761C 1299,760.448 1297.88,760 1296.5,760 Z" Width="7" Height="9" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding IsMouseOver, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibilityConverter}}" cs:Name="Path_0004" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;126;14">
+                <Path.Opacity>
+                    <Binding Path="IsPressed" RelativeSource="{RelativeSource TemplatedParent}">
+                        <Binding.Converter>
+                            <dxcore_unique_xmlns:BoolToVisibilityViaOpacityConverter Invert="True" />
+                        </Binding.Converter>
+                    </Binding>
+                </Path.Opacity>
+            </Path>
+            <Path Stretch="Fill" Fill="#FFEB8900" Data="F1 M 1296.5,759C 1298.43,759 1300,759.896 1300,761.014L 1300,762L 1297,765L 1297,768L 1296,768L 1296,765L 1293,762L 1293,761C 1293,759.896 1294.57,759 1296.5,759 Z M 1296.5,760C 1295.12,760 1294,760.448 1294,761C 1294,761.552 1295.12,762 1296.5,762C 1297.88,762 1299,761.552 1299,761C 1299,760.448 1297.88,760 1296.5,760 Z" Width="7" Height="9" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding IsPressed, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibilityConverter}}" cs:Name="Path_0005" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;135;14" />
+            <Path Stretch="Fill" Fill="#FFEB8900" Data="F1 M 1296.5,759C 1298.43,759 1300,759.896 1300,761.014L 1300,762L 1297,765L 1297,768L 1296,768L 1296,765L 1293,762L 1293,761C 1293,759.896 1294.57,759 1296.5,759 Z M 1296.5,760C 1295.12,760 1294,760.448 1294,761C 1294,761.552 1295.12,762 1296.5,762C 1297.88,762 1299,761.552 1299,761C 1299,760.448 1297.88,760 1296.5,760 Z" Width="7" Height="9" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibilityConverter}}" cs:Name="Path_0006" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;136;14" />
+        </Grid>
+    </ControlTemplate>
+    <Style x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=DateFilterStyle}" TargetType="{x:Type CheckBox}">
+        <Setter Property="Margin" Value="7 0 0 7" />
+    </Style>
+    <ControlTemplate x:Key="{dxgt:GridColumnHeaderThemeKey ResourceKey=CalendarFilterControlTemplate}" TargetType="dxg:CalendarFilterControl">
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 5" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;143;10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <StackPanel x:Name="PART_UpperFiltersPanel" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;149;14" />
+            <dxe:DateNavigator x:Name="PART_DateNavigator" RowCount="1" ColumnCount="1" IsMultiSelect="True" ShowTodayButton="False" Margin="17 5 17 7" Grid.Row="1" />
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;151;14">
+                <StackPanel x:Name="PART_BottomFiltersPanel" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\ColumnHeader.xaml;152;18" />
+            </ScrollViewer>
+        </Grid>
+    </ControlTemplate>
+</ResourceDictionary>

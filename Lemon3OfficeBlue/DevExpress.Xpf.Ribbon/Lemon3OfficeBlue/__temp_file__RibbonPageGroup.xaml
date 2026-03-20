@@ -1,0 +1,465 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:syscm="clr-namespace:System.ComponentModel;assembly=PresentationFramework" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars" xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon" xmlns:dxrt="http://schemas.devexpress.com/winfx/2008/xaml/ribbon/themekeys" xmlns:interop="clr-namespace:System.Windows.Interop;assembly=PresentationFramework" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" mc:Ignorable="cs" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <sys:Double x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=PopupVerticalOffset}">0</sys:Double>
+    <sys:Double x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=PopupHorizontalOffset}">0</sys:Double>
+    <Thickness x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=PopupBorderMargin}">0,20,0,20</Thickness>
+    <Thickness x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=ContentMargin}">1,2,1,1</Thickness>
+    <Style x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=ContentStyle}" TargetType="{x:Type ItemsPresenter}">
+        <Setter Property="Margin" Value="{StaticResource {dxrt:RibbonPageGroupThemeKey ResourceKey=ContentMargin}}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=IsTabletMode, RelativeSource={RelativeSource AncestorType={x:Type dxr:RibbonPageGroupControl}}}" Value="True">
+                <Setter Property="Margin" Value="1,2,1,-1" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=CaptionButtonStyle}" TargetType="{x:Type dxr:RibbonCheckedBorderControl}">
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=CaptionPanelStyle}" TargetType="{x:Type dxb:SplitLayoutPanel}">
+        <Setter Property="MaximizeContent1" Value="True" />
+        <Setter Property="LeftContent1Margin" Value="4,0,0,0" />
+        <Setter Property="RightContent2Margin" Value="0,0,2,3" />
+        <Setter Property="SingleContent1Margin" Value="4,0,4,0" />
+    </Style>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=BorderTemplate}" TargetType="{x:Type ContentControl}">
+        <Grid SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;24;10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ContentPresenter x:Name="content" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;30;14" />
+            <TextBlock Name="PART_DesignTimeCaption" Text="[PageGroup]" Grid.Column="1" VerticalAlignment="Center" Margin="2,0" Visibility="Collapsed" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;31;14" />
+            <Border Name="PART_Separator" Background="#FF94ADCC" BorderBrush="#3FFFFFFF" BorderThickness="1,0,1,0" Margin="2,1,0,1" Width="3" HorizontalAlignment="Right" Grid.Column="2" cs:Name="Border_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;32;14">
+                <Border.OpacityMask>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0678">
+                        <GradientStop Color="#3F000000" Offset="0" cs:Name="GradientStop_0001" />
+                        <GradientStop Color="#FF000000" Offset="1" cs:Name="GradientStop_0002" />
+                    </LinearGradientBrush>
+                </Border.OpacityMask>
+            </Border>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=IsDesignTimeCaptionVisible, RelativeSource={RelativeSource AncestorType=dxr:RibbonPageGroupControl}}" Value="True">
+                <Setter TargetName="PART_DesignTimeCaption" Property="Visibility" Value="Visible" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=IsSeparatorVisible, RelativeSource={RelativeSource AncestorType=dxr:RibbonPageGroupControl}}" Value="False">
+                <Setter TargetName="PART_Separator" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=IsTabletMode, RelativeSource={RelativeSource AncestorType={x:Type dxr:RibbonPageGroupControl}}}" Value="True">
+                <Setter TargetName="content" Property="Margin" Value="0,0,0,2" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=BorderTemplateInPopup}" TargetType="{x:Type ContentControl}">
+        <Grid x:Name="Root" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;54;10">
+            <Border x:Name="Shadow" Background="#FF000000" Margin="2,2,-3,-3" CornerRadius="2" Opacity="0.10" cs:Name="Border_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;55;14" />
+            <Border dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;56;14">
+                <Border.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0679">
+                        <GradientStop Color="#FF9FB2C7" Offset="0" cs:Name="GradientStop_0003" />
+                        <GradientStop Color="#FF8BA0BB" Offset="1" cs:Name="GradientStop_0004" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Border Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;63;18">
+                    <Border.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0680">
+                            <GradientStop Color="#FFEFF5FB" Offset="0" cs:Name="GradientStop_0005" />
+                            <GradientStop Color="#FFD8E4F2" Offset="1" cs:Name="GradientStop_0006" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;70;22" />
+                </Border>
+            </Border>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=(interop:BrowserInteropHelper.IsBrowserHosted)}" Value="True">
+                <Setter Property="Visibility" TargetName="Shadow" Value="Collapsed" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=CaptionButtonTemplate}" TargetType="{x:Type dxr:RibbonCheckedBorderControl}">
+        <Grid Width="15" Height="15" Margin="0,0,-4,-2" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;81;10">
+            <Grid x:Name="HoverState" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;82;14">
+                <Border x:Name="hover1" CornerRadius="2,0,0,0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;83;18">
+                    <Border.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0681">
+                            <GradientStop Color="#FFECC757" Offset="0" cs:Name="GradientStop_0007" />
+                            <GradientStop Color="#FFF1D449" Offset="1" cs:Name="GradientStop_0008" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border x:Name="hover2" Margin="1" CornerRadius="1,0,0,0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;90;22">
+                        <Border.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0682">
+                                <GradientStop Color="#FFFCF7E4" Offset="0" cs:Name="GradientStop_0009" />
+                                <GradientStop Color="#FFFCF8E7" Offset="1" cs:Name="GradientStop_0010" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border x:Name="hover3" Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;97;26">
+                            <Border.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0683">
+                                    <GradientStop Color="#FFF8EBB2" Offset="0" cs:Name="GradientStop_0011" />
+                                    <GradientStop Color="#FFFCF7E4" Offset="1" cs:Name="GradientStop_0012" />
+                                    <GradientStop Color="#FFFFE575" Offset="0.5" cs:Name="GradientStop_0013" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+                    </Border>
+                </Border>
+            </Grid>
+            <Grid x:Name="PressedState" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;109;14">
+                <Border x:Name="pressed1" CornerRadius="2,0,0,0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;110;18">
+                    <Border.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0684">
+                            <GradientStop Color="#FFBF7E3B" Offset="0" cs:Name="GradientStop_0014" />
+                            <GradientStop Color="#FFBF7E3B" Offset="1" cs:Name="GradientStop_0015" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border x:Name="pressed2" Margin="1" CornerRadius="1,0,0,0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;117;22">
+                        <Border.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0685">
+                                <GradientStop Color="#FFFFE575" Offset="0" cs:Name="GradientStop_0016" />
+                                <GradientStop Color="#FFF8EBB2" Offset="1" cs:Name="GradientStop_0017" />
+                                <GradientStop Color="#FFFFD86C" Offset="0.5" cs:Name="GradientStop_0018" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Border>
+            </Grid>
+            <Grid Width="7" Height="7" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;128;14">
+                <Path x:Name="Path1" Stretch="Fill" Fill="#FF515D7A" Data="F1 M 6.10352e-005,6L 1.00006,6L 1,1L 6,1L 6,0L 0,0L 6.10352e-005,6 Z" Margin="0,0,1,1" cs:Name="Path_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;129;18" />
+                <Path x:Name="Path2" Stretch="Fill" Fill="#FF515D7A" Data="F1 M 3.00006,3L 3.00006,4L 4,4.00003L 4,3.00003L 3.00006,3 Z" Margin="3,3,0,0" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Top" cs:Name="Path_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;130;18" />
+                <Path x:Name="Path3" Stretch="Fill" Fill="#FF515D7A" Data="F1 M 4.00006,7L 3.00006,7L 3,6L 4,6L 4,4L 6,4L 6,3L 7,3L 7,7L 4.00006,7 Z" Margin="3,3,0,0" cs:Name="Path_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;131;18" />
+            </Grid>
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Hover">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="HoverState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Checked">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Focused">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="HoverState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=CaptionBorderTemplate}" TargetType="{x:Type ContentControl}">
+        <ContentPresenter Margin="0,-2,0,1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;161;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=PopupButtonBorderTemplate}" TargetType="{x:Type dxb:ItemBorderControl}">
+        <Grid SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;164;10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" Grid.ColumnSpan="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;169;14">
+                <Grid x:Name="CustomizationState" Opacity="0.0" Visibility="Visible" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;170;18">
+                    <Border BorderBrush="#FF000000" BorderThickness="2" CornerRadius="3" cs:Name="Border_0004" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;171;22" />
+                </Grid>
+                <Grid x:Name="NormalState" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;173;18" />
+                <Grid x:Name="HoverState" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;174;18">
+                    <Border BorderBrush="#FFFFFFFF" BorderThickness="0,0,0,1" Opacity="0.25" cs:Name="Border_0005" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;175;22">
+                        <Border.Background>
+                            <RadialGradientBrush cs:Name="RadialGradientBrush_0017">
+                                <RadialGradientBrush.RelativeTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform CenterY="0.5" CenterX="0.5" />
+                                        <SkewTransform CenterY="0.5" CenterX="0.5" />
+                                        <RotateTransform CenterY="0.5" CenterX="0.5" />
+                                        <TranslateTransform Y="0.5" />
+                                    </TransformGroup>
+                                </RadialGradientBrush.RelativeTransform>
+                                <GradientStop Color="#FFFFFFFF" Offset="0" cs:Name="GradientStop_0019" />
+                                <GradientStop Color="#00FFFFFF" Offset="1" cs:Name="GradientStop_0020" />
+                            </RadialGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Grid>
+                <Grid x:Name="PressedState" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;192;18">
+                    <Border Opacity="0.15" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;193;22">
+                        <Border.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0686">
+                                <GradientStop Color="#00DCDFE5" Offset="0" cs:Name="GradientStop_0021" />
+                                <GradientStop Color="#7FDCDFE5" Offset="1" cs:Name="GradientStop_0022" />
+                                <GradientStop Color="#FFDCDFE5" Offset="0.5" cs:Name="GradientStop_0023" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Grid>
+                <ContentPresenter Content="{TemplateBinding Content}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;203;18" />
+            </Grid>
+            <Border Background="#FF94ADCC" BorderBrush="#3FFFFFFF" BorderThickness="1,0,1,0" Width="3" HorizontalAlignment="Right" Grid.Column="1" Grid.ColumnSpan="1" cs:Name="Border_0007" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;205;14">
+                <Border.OpacityMask>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0687">
+                        <GradientStop Color="#3F000000" Offset="0" cs:Name="GradientStop_0024" />
+                        <GradientStop Color="#FF000000" Offset="1" cs:Name="GradientStop_0025" />
+                    </LinearGradientBrush>
+                </Border.OpacityMask>
+            </Border>
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="State">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition GeneratedDuration="0:0:15" To="Hover" />
+                        <VisualTransition GeneratedDuration="0:0:25" From="Hover" />
+                    </VisualStateGroup.Transitions>
+                    <VisualState x:Name="Normal">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="NormalState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Hover">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="HoverState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Checked">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="HoverChecked">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Focused" />
+                    <VisualState x:Name="Customization">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="CustomizationState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=PopupControlTemplate}" TargetType="{x:Type ContentControl}">
+        <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;255;10" />
+    </ControlTemplate>
+    <Style x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=TextSplitterStyle}" TargetType="{x:Type dxb:TextSplitterControl}">
+        <Setter Property="FirstStringHorizontalAlignment" Value="Center" />
+        <Setter Property="SecondStringHorizontalAlignment" Value="Center" />
+        <Setter Property="SecondStringMargin" Value="0,-3,0,0" />
+        <Setter Property="Margin" Value="0,-3,4,0" />
+    </Style>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=NormalArrowTemplateInTextSplitter}" TargetType="{x:Type ContentControl}">
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;264;10">
+            <Path Stretch="Fill" Fill="#FF515D7A" Data="F1 M 168,37L 174,37L 171,39.9999L 168,37 Z" Margin="0,0,0,1" Width="6" Height="3" SnapsToDevicePixels="True" cs:Name="Path_0004" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;265;14" />
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=SelectedArrowTemplateInTextSplitter}" TargetType="{x:Type ContentControl}">
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;269;10">
+            <Path Stretch="Fill" Fill="#FF515D7A" Data="F1 M 168,37L 174,37L 171,39.9999L 168,37 Z" Margin="0,0,0,1" Width="6" Height="3" SnapsToDevicePixels="True" cs:Name="Path_0005" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;270;14" />
+        </Grid>
+    </ControlTemplate>
+    <Style x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=SelectedTextStyleInTextSplitter}" TargetType="{x:Type ContentControl}">
+        <Setter Property="Foreground" Value="#FF1E395B" cs:Name="Setter_0001" />
+    </Style>
+    <Style x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=NormalTextStyleInTextSplitter}" TargetType="{x:Type ContentControl}">
+        <Setter Property="Foreground" Value="#FF1E395B" cs:Name="Setter_0002" />
+    </Style>
+    <Style x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=BottomSideArrowContainerStyleInTextSplitter}" TargetType="{x:Type ContentControl}">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=RightSideArrowContainerStyleInTextSplitter}" TargetType="{x:Type ContentControl}">
+        <Setter Property="Margin" Value="2,0,0,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=LayoutPanelStyle}" TargetType="{x:Type dx:Items2Panel}">
+        <Setter Property="HorizontalIndent" Value="2" />
+        <Setter Property="VerticalIndent" Value="0" />
+        <Setter Property="Content1Padding" Value="5" />
+        <Setter Property="Content2Padding" Value="5" />
+        <Setter Property="VerticalPadding" Value="5" />
+        <Setter Property="HorizontalPadding" Value="5" />
+        <Setter Property="Alignment" Value="Top" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+    <dxcore_unique_xmlns:ColorOverlayConverter x:Key="colorOverlayConverter" />
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=HighlightedBorderTemplate}" TargetType="{x:Type ContentControl}">
+        <Grid SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;299;10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ContentPresenter x:Name="content" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;305;14" />
+            <TextBlock Name="PART_DesignTimeCaption" Text="[PageGroup]" Grid.Column="1" VerticalAlignment="Center" Margin="2,0" Visibility="Collapsed" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;306;14" />
+            <Border Name="PART_Separator" Background="{Binding Path=DataContext, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource colorOverlayConverter}, ConverterParameter=#FF707070}" BorderBrush="#3FFFFFFF" BorderThickness="1,0,1,0" Margin="2,0,0,0" Width="3" HorizontalAlignment="Right" Grid.Column="2" cs:Name="Border_0008" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;307;14">
+                <Border.OpacityMask>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0688">
+                        <GradientStop Color="#3F000000" Offset="0" cs:Name="GradientStop_0026" />
+                        <GradientStop Color="#FF000000" Offset="1" cs:Name="GradientStop_0027" />
+                    </LinearGradientBrush>
+                </Border.OpacityMask>
+            </Border>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=IsDesignTimeCaptionVisible, RelativeSource={RelativeSource AncestorType=dxr:RibbonPageGroupControl}}" Value="True">
+                <Setter TargetName="PART_DesignTimeCaption" Property="Visibility" Value="Visible" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=IsSeparatorVisible, RelativeSource={RelativeSource AncestorType=dxr:RibbonPageGroupControl}}" Value="False">
+                <Setter TargetName="PART_Separator" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Path=IsTabletMode, RelativeSource={RelativeSource AncestorType={x:Type dxr:RibbonPageGroupControl}}}" Value="True">
+                <Setter TargetName="content" Property="Margin" Value="0,0,0,2" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=HighlightedBorderTemplateInPopup}" TargetType="{x:Type ContentControl}">
+        <Grid x:Name="Root" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;329;10">
+            <Border x:Name="Shadow" Background="#FF000000" Margin="2,2,-3,-3" CornerRadius="2" Opacity="0.10" cs:Name="Border_0009" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;330;14" />
+            <Border dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;331;14">
+                <Border.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0689">
+                        <GradientStop Color="{Binding Path=DataContext, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource colorOverlayConverter}, ConverterParameter=#FF505050}" Offset="0" />
+                        <GradientStop Color="{Binding Path=DataContext, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource colorOverlayConverter}, ConverterParameter=#FF404040}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Border Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;338;18">
+                    <Border.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0690">
+                            <GradientStop Color="#FFEFF5FB" Offset="0" cs:Name="GradientStop_0028" />
+                            <GradientStop Color="#FFD8E4F2" Offset="1" cs:Name="GradientStop_0029" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;345;22" />
+                </Border>
+            </Border>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=(interop:BrowserInteropHelper.IsBrowserHosted)}" Value="True">
+                <Setter Property="Visibility" TargetName="Shadow" Value="Collapsed" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=HighlightedPopupButtonBorderTemplate}" TargetType="{x:Type dxb:ItemBorderControl}">
+        <Grid Margin="0,0,4,0" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;356;10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" Grid.ColumnSpan="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;361;14">
+                <Grid x:Name="CustomizationState" Opacity="0.0" Visibility="Visible" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;362;18">
+                    <Border BorderBrush="#FF000000" BorderThickness="2" CornerRadius="3" cs:Name="Border_0010" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;363;22" />
+                </Grid>
+                <Grid x:Name="NormalState" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;365;18" />
+                <Grid x:Name="HoverState" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;366;18">
+                    <Border BorderBrush="#FFFFFFFF" BorderThickness="0,0,0,1" Opacity="0.25" cs:Name="Border_0011" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;367;22">
+                        <Border.Background>
+                            <RadialGradientBrush cs:Name="RadialGradientBrush_0018">
+                                <RadialGradientBrush.RelativeTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform CenterY="0.5" CenterX="0.5" />
+                                        <SkewTransform CenterY="0.5" CenterX="0.5" />
+                                        <RotateTransform CenterY="0.5" CenterX="0.5" />
+                                        <TranslateTransform Y="0.5" />
+                                    </TransformGroup>
+                                </RadialGradientBrush.RelativeTransform>
+                                <GradientStop Color="#FFFFFFFF" Offset="0" cs:Name="GradientStop_0030" />
+                                <GradientStop Color="#00FFFFFF" Offset="1" cs:Name="GradientStop_0031" />
+                            </RadialGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Grid>
+                <Grid x:Name="PressedState" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;384;18">
+                    <Border Opacity="0.15" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;385;22">
+                        <Border.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0691">
+                                <GradientStop Color="#00DCDFE5" Offset="0" cs:Name="GradientStop_0032" />
+                                <GradientStop Color="#7FDCDFE5" Offset="1" cs:Name="GradientStop_0033" />
+                                <GradientStop Color="#FFDCDFE5" Offset="0.5" cs:Name="GradientStop_0034" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Grid>
+                <ContentPresenter Margin="4" Content="{TemplateBinding Content}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;395;18" />
+            </Grid>
+            <Border Background="{Binding Path=DataContext, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource colorOverlayConverter}, ConverterParameter=#FF707070}" BorderBrush="#3FFFFFFF" BorderThickness="1,0,1,0" Width="3" HorizontalAlignment="Right" Grid.Column="1" Grid.ColumnSpan="1" cs:Name="Border_0012" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;397;14">
+                <Border.OpacityMask>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0692">
+                        <GradientStop Color="#3F000000" Offset="0" cs:Name="GradientStop_0035" />
+                        <GradientStop Color="#FF000000" Offset="1" cs:Name="GradientStop_0036" />
+                    </LinearGradientBrush>
+                </Border.OpacityMask>
+            </Border>
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="State">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition GeneratedDuration="0:0:15" To="Hover" />
+                        <VisualTransition GeneratedDuration="0:0:25" From="Hover" />
+                    </VisualStateGroup.Transitions>
+                    <VisualState x:Name="Normal">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="NormalState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Hover">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="HoverState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Checked">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="HoverChecked">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Focused" />
+                    <VisualState x:Name="Customization">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="CustomizationState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=HighlightedPopupButtonGlyphBorderTemplate}" TargetType="{x:Type ContentControl}">
+        <Border Width="32" Height="32" Margin="0,0,0,6" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;447;10">
+            <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;448;14" />
+        </Border>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey  ResourceKey=PopupButtonGlyphBorderTemplate}" TargetType="{x:Type ContentControl}">
+        <Border Width="32" Height="32" Margin="0,0,0,6" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;452;10">
+            <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;453;14" />
+        </Border>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=HighlightedPopupButtonContentBorderTemplate}" TargetType="{x:Type ContentControl}">
+        <ContentPresenter Margin="5,10,8,2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;457;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey  ResourceKey=PopupButtonContentBorderTemplate}" TargetType="{x:Type ContentControl}">
+        <ContentPresenter Margin="5,10,8,2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;460;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxrt:RibbonPageGroupThemeKey ResourceKey=HighlightedCaptionBorderTemplate}" TargetType="{x:Type ContentControl}">
+        <ContentPresenter Margin="0,-2,0,1" SnapsToDevicePixels="True" Content="{TemplateBinding Content}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Ribbon\Lemon3OfficeBlue\RibbonPageGroup.xaml;463;10" />
+    </ControlTemplate>
+</ResourceDictionary>

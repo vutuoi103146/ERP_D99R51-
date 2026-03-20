@@ -1,0 +1,628 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars" xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors" xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm" xmlns:dxee="clr-namespace:DevExpress.Xpf.Editors;assembly=DevExpress.Xpf.Core.v17.1" xmlns:dxoui="http://schemas.devexpress.com/winfx/2008/xaml/office" xmlns:dxsps="http://schemas.devexpress.com/winfx/2008/xaml/spreadsheet" xmlns:dxspsi="http://schemas.devexpress.com/winfx/2008/xaml/spreadsheet/internal" xmlns:dxspsfi="clr-namespace:DevExpress.Xpf.Spreadsheet.Forms.Internal" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:themes="http://schemas.devexpress.com/winfx/2008/xaml/spreadsheet/themekeys" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+
+
+    <dxcore_unique_xmlns:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    <dxspsi:GridLengthConverter x:Key="GridLengthConverter" />
+    <dxspsi:BoolToGridLengthConverter x:Key="BoolToGridLengthConverter" />
+    <dxspsi:InverseVisibilityConverter x:Key="InverseVisibilityConverter" />
+    <dxsps:SpreadsheetControlStringIdConverter x:Key="stringIdConverter" />
+    <dxcore_unique_xmlns:BoolInverseConverter x:Key="BoolInverseConverter" />
+
+    <SolidColorBrush x:Key="{themes:SpreadsheetThemeKey ResourceKey=CommentIndicatorBrush}" Color="Red" />
+    <SolidColorBrush x:Key="{themes:SpreadsheetThemeKey ResourceKey=NumberIndicatorBrush}" Color="Green" />
+    <sys:Double x:Key="{themes:SpreadsheetThemeKey ResourceKey=IndicatorWidth}">5</sys:Double>
+
+    <SolidColorBrush x:Key="{themes:SpreadsheetThemeKey ResourceKey=CommentLineBrush}" Color="Black" />
+    <sys:Double x:Key="{themes:SpreadsheetThemeKey ResourceKey=CommentLineWidth}">1</sys:Double>
+
+    <SolidColorBrush x:Key="{themes:SpreadsheetThemeKey ResourceKey=DataValidationCircleBrush}" Color="Red" />
+    <sys:Double x:Key="{themes:SpreadsheetThemeKey ResourceKey=DataValidationCircleWidth}">2</sys:Double>
+    <SolidColorBrush x:Key="{themes:SpreadsheetThemeKey ResourceKey=DataValidationMessageForeBrush}" Color="#FF5D5D5D" />
+    <sys:Double x:Key="{themes:SpreadsheetThemeKey ResourceKey=DataValidationMessageBorderWidth}">1</sys:Double>
+    <SolidColorBrush x:Key="{themes:SpreadsheetThemeKey ResourceKey=DataValidationMessageBorderBrush}" Color="#FF454849" />
+    <SolidColorBrush x:Key="{themes:SpreadsheetThemeKey ResourceKey=DataValidationMessageBackgroudBrush}" Color="#FFFFE1" />
+
+    <ControlTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=Template}" TargetType="{x:Type dxsps:SpreadsheetControl}">
+        <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;26;10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Control x:Name="PART_RibbonHost" Template="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=EmptyRibbonTemplate}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;32;14" />
+            <Control x:Name="PART_FormalaBar" Grid.Row="1" Template="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=EmptyFormulaBarTemplate}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;33;14" />
+            <dx:DXBorder x:Name="rootBorder" Grid.Row="2" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" Opacity="{TemplateBinding Opacity}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;34;14">
+                <dxspsi:SpreadsheetViewControl x:Name="PART_View" Focusable="False" IsTabStop="False" ShowTabSelector="{TemplateBinding ShowTabSelector}" />
+            </dx:DXBorder>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="CommandBarStyle" Value="Ribbon">
+                <Setter TargetName="PART_RibbonHost" Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=RibbonTemplate}}" />
+            </Trigger>
+            <Trigger Property="ShowFormulaBar" Value="True">
+                <Setter TargetName="PART_FormalaBar" Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=FormulaBarTemplate}}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=ViewControlTemplate}" TargetType="{x:Type dxspsi:SpreadsheetViewControl}">
+        <dx:DXBorder Background="Transparent" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;49;10">
+            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;50;14">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <dx:DXBorder Grid.Column="1" Visibility="{TemplateBinding ShowVerticalScrollbar,&#xD;&#xA;                                                 Converter={StaticResource BoolToVisibilityConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;59;18">
+                    <ScrollBar x:Name="PART_VerticalScrollBar" Orientation="Vertical" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;60;22" />
+                </dx:DXBorder>
+                <dxspsi:WorksheetControl x:Name="PART_WorkSheetControl" Focusable="False" LayoutInfo="{Binding Path=(dxspsi:SpreadsheetViewControl.ActiveSpreadsheetView).LayoutInfo, RelativeSource={RelativeSource Self}}" Grid.Row="0" Grid.Column="0" />
+                <dx:DXBorder Style="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=TabSelectorPanelStyle}}" Grid.Row="1" Grid.Column="0" Visibility="{TemplateBinding ShowTabSelector,&#xD;&#xA;                                                 Converter={StaticResource BoolToVisibilityConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;63;18" />
+                <Grid Grid.Row="1" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;64;18">
+                    <dxspsi:SpreadsheetTabSelector x:Name="PART_TabSelector" AllowStretch="{TemplateBinding ShowHorizontalScrollbar,&#xD;&#xA;                                                                              Converter={StaticResource BoolInverseConverter}}" Focusable="False" VisibleWidth="{Binding ScrollBarPosition, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Visibility="{TemplateBinding ShowTabSelector,&#xD;&#xA;                                                                            Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <Grid x:Name="PART_ScrollBarContainer" Visibility="{TemplateBinding ShowHorizontalScrollbar,&#xD;&#xA;                                                   Converter={StaticResource BoolToVisibilityConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;66;22">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="{TemplateBinding ShowTabSelector, Converter={StaticResource BoolToGridLengthConverter}, ConverterParameter=7*}" />
+                            <ColumnDefinition Width="{TemplateBinding ShowTabSelector, Converter={StaticResource BoolToGridLengthConverter}, ConverterParameter=12}" />
+                            <ColumnDefinition Width="3*" />
+                        </Grid.ColumnDefinitions>
+                        <Thumb x:Name="PART_ResizeScrollBarThumb" Style="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=ResizeThumbStyle}}" Grid.Column="1" Visibility="{TemplateBinding ShowTabSelector,&#xD;&#xA;                                                        Converter={StaticResource BoolToVisibilityConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;72;26" />
+                        <ScrollBar x:Name="PART_HorizontalScrollBar" Orientation="Horizontal" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;73;26" />
+                    </Grid>
+                </Grid>
+                <dx:DXBorder Style="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=BottomRightCornerStyle}}" Grid.Row="1" Grid.Column="1" Visibility="{TemplateBinding ShowVerticalScrollbar,&#xD;&#xA;                                                 Converter={StaticResource BoolToVisibilityConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;76;18" />
+            </Grid>
+        </dx:DXBorder>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=WorksheetTemplate}" TargetType="{x:Type dxspsi:WorksheetControl}">
+        <dx:DXBorder dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;82;10">
+            <Grid SnapsToDevicePixels="True" UseLayoutRounding="False" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;83;14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{Binding GroupWidth, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource GridLengthConverter}}" />
+                    <ColumnDefinition Width="{Binding HeaderWidth, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource GridLengthConverter}}" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="{Binding GroupHeight, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource GridLengthConverter}}" />
+                    <RowDefinition Height="{Binding HeaderHeight, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource GridLengthConverter}}" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <dx:DXBorder x:Name="PART_HorizontalGroupBackgroundControl" Background="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GroupControlBackgroundBrush}}" Grid.ColumnSpan="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;95;18" />
+                <dx:DXBorder x:Name="PART_VerticalGroupBackgroundControl" Background="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GroupControlBackgroundBrush}}" Grid.Row="1" Grid.RowSpan="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;96;18" />
+                <dx:DXBorder x:Name="PART_TopWorksheetBorder" BorderBrush="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=WorksheetBorderBrush}}" BorderThickness="0,0,1,0" Margin="0,-1,0,0" Grid.Row="1" Grid.RowSpan="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;97;18" />
+                <dx:DXBorder x:Name="PART_LeftWorksheetBorder" BorderBrush="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=WorksheetBorderBrush}}" BorderThickness="0,0,0,1" Grid.Column="1" Grid.ColumnSpan="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;98;18" />
+                <dxspsi:WorksheetGroupControl Style="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GroupControlStyle}}" Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <dxspsi:WorksheetBackgroundControl Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <dxspsi:WorksheetLineControl Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <dxspsi:WorksheetIndicatorControl Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <dx:DXBorder Grid.RowSpan="3" Grid.ColumnSpan="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;103;18">
+                    <dxspsi:WorksheetPanel x:Name="PART_WorksheetPanel" />
+                </dx:DXBorder>
+                <dxspsi:WorksheetDiagonalBorderControl Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <dxspsi:WorksheetSelectionControl Style="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=WorksheetSelectionControlStyle}}" Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <dxspsi:FloatingObjectsContainer Focusable="False" IsHitTestVisible="False" LayoutInfo="{Binding Path=(dxspsi:SpreadsheetViewControl.ActiveSpreadsheetView).LayoutInfo, RelativeSource={RelativeSource Self}}" Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <dxspsi:WorksheetShapeSelectionControl Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <Canvas Grid.RowSpan="3" Grid.ColumnSpan="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;110;18">
+                    <dx:DXBorder Background="{Binding Path=Background, ElementName=PART_CellEditor}" Canvas.Left="0" Canvas.Top="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;111;22">
+                        <dxspsi:XpfCellInplaceEditor x:Name="PART_CellEditor" />
+                    </dx:DXBorder>
+                </Canvas>
+                <Canvas Grid.RowSpan="3" Grid.ColumnSpan="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;115;18">
+                    <dxspsi:XpfCustomCellInplaceEditor />
+                </Canvas>
+                <dxspsi:FormulaRangesControl Focusable="False" Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <dxspsi:WorksheetDataValidationPanel Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <Canvas Grid.RowSpan="3" Grid.ColumnSpan="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;120;18">
+                    <dxspsi:XpfDataValidationInplaceEditor Height="0" IsTextEditable="False" ShowBorder="False">
+                        <dxspsi:XpfDataValidationInplaceEditor.StyleSettings>
+                            <dxe:ComboBoxStyleSettings />
+                        </dxspsi:XpfDataValidationInplaceEditor.StyleSettings>
+                    </dxspsi:XpfDataValidationInplaceEditor>
+                </Canvas>
+                <dxspsi:WorksheetCommentPanel Grid.RowSpan="3" Grid.ColumnSpan="3" />
+                <Canvas Grid.RowSpan="3" Grid.ColumnSpan="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;128;18">
+                    
+                    <dxspsi:XpfCommentInplaceEditor />
+                    
+                </Canvas>
+                <dxspsi:WorksheetHeadersControl x:Name="PART_HorizontalHeadersControl" Style="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=HorizontalHeadersControlStyle}}" Orientation="Horizontal" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" />
+                <dxspsi:WorksheetHeadersControl x:Name="PART_VerticalHeadersControl" Style="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=VerticalHeadersControlStyle}}" Focusable="False" Orientation="Vertical" Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" />
+                <dx:DXBorder x:Name="PART_TopLeftCorner" Style="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=TopLeftCornerStyle}}" Grid.Row="1" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;135;18" />
+                <dxspsi:VisualFeedbackControl Focusable="False" IsHitTestVisible="False" Grid.RowSpan="3" Grid.ColumnSpan="3" />
+            </Grid>
+        </dx:DXBorder>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=CellControlContentTemplate}" DataType="{x:Type dxsps:CellData}">
+        <dxspsi:CellControl Clip="{Binding Clip}" TextSettings="{Binding TextSettings}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=ConditionalFormattingIconCellTemplate}">
+        <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;146;10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Image Stretch="None" Margin="1,0,0,0" Source="{Binding ConditionalFormattingSettings.Image}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;151;14" />
+            <dxspsi:CellControl Clip="{Binding Clip}" TextSettings="{Binding TextSettings}" Grid.Column="1" Panel.ZIndex="1" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=ConditionalFormattingDataBarCellTemplate}">
+        <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;156;10">
+            <Rectangle Fill="{Binding ConditionalFormattingSettings.DataBarFillBrush}" Stroke="{Binding ConditionalFormattingSettings.DataBarBorderBrush}" StrokeThickness="1" Width="{Binding ConditionalFormattingSettings.DataBarBounds.Width}" Height="{Binding ConditionalFormattingSettings.DataBarBounds.Height}" Margin="{Binding ConditionalFormattingSettings.DataBarMargin}" HorizontalAlignment="Left" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;157;14" />
+            <Line Stroke="{Binding ConditionalFormattingSettings.AxisBrush}" StrokeThickness="1" SnapsToDevicePixels="True" StrokeDashArray="3 1" X1="{Binding ConditionalFormattingSettings.AxisStart.X}" X2="{Binding ConditionalFormattingSettings.AxisEnd.X}" Y1="{Binding ConditionalFormattingSettings.AxisStart.Y}" Y2="{Binding ConditionalFormattingSettings.AxisEnd.Y}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;158;14" />
+            <dxspsi:CellControl Clip="{Binding Clip}" TextSettings="{Binding TextSettings}" Panel.ZIndex="1" />
+        </Grid>
+    </DataTemplate>
+
+    <ControlTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=FormatBorderControlTemplate}" TargetType="{x:Type dxspsi:FormatBorderControl}">
+        <Grid SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;164;10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;174;14">
+                <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;175;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <ToggleButton Grid.Row="0" Width="25" Height="25" Margin="0,0,8,0" Padding="0" VerticalAlignment="Top" IsChecked="{Binding ShowTopBorder, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" TabIndex="7" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;181;22">
+                        <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/BorderTop_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;182;26" />
+                    </ToggleButton>
+                    <ToggleButton Grid.Row="1" Width="25" Height="25" Margin="0,0,8,0" Padding="0" VerticalAlignment="Center" IsChecked="{Binding ShowHorizontalInsideBorder, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" IsEnabled="{Binding EnableHorizontalBorderCheckState, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" TabIndex="11" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;184;22">
+                        <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/BorderInsideHorizontal_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;185;26" />
+                    </ToggleButton>
+                    <ToggleButton Grid.Row="2" Width="25" Height="25" Margin="0,0,8,0" Padding="0" VerticalAlignment="Bottom" IsChecked="{Binding ShowBottomBorder, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" TabIndex="8" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;187;22">
+                        <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/BorderBottom_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;188;26" />
+                    </ToggleButton>
+                </Grid>
+            </Grid>
+            <dxspsi:FormatBorderPreviewControlContainer BorderBrush="LightGray" BorderThickness="1" Grid.Row="0" Grid.Column="1">
+                <dxspsi:FormatBorderPreviewControl IsTabStop="False" />
+            </dxspsi:FormatBorderPreviewControlContainer>
+            <ToggleButton Width="25" Height="25" Margin="0,8,0,0" Padding="0" HorizontalAlignment="Left" IsChecked="{Binding ShowDiagonalUpBorder, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" IsEnabled="{Binding EnableDiagonalBorderCheckState, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Grid.Row="2" Grid.Column="0" TabIndex="13" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;195;14">
+                <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/BorderDiagonalUp_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;196;18" />
+            </ToggleButton>
+            <Grid Grid.Row="2" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;198;14">
+                <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;199;18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ToggleButton Grid.Column="0" Width="25" Height="25" Margin="0,8,0,0" Padding="0" HorizontalAlignment="Left" IsChecked="{Binding ShowLeftBorder, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" TabIndex="6" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;205;22">
+                        <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/BorderLeft_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;206;26" />
+                    </ToggleButton>
+                    <ToggleButton Grid.Column="1" Width="25" Height="25" Margin="0,8,0,0" Padding="0" HorizontalAlignment="Center" IsChecked="{Binding ShowVerticalInsideBorder, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" IsEnabled="{Binding EnableVerticalBorderCheckState, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" TabIndex="10" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;208;22">
+                        <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/BorderInsideVertical_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;209;26" />
+                    </ToggleButton>
+                    <ToggleButton Grid.Column="2" Width="25" Height="25" Margin="0,8,0,0" Padding="0" HorizontalAlignment="Right" IsChecked="{Binding ShowRightBorder, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" TabIndex="9" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;211;22">
+                        <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/BorderRight_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;212;26" />
+                    </ToggleButton>
+                </Grid>
+            </Grid>
+            <ToggleButton Width="25" Height="25" Margin="8,8,0,0" Padding="0" HorizontalAlignment="Right" IsChecked="{Binding ShowDiagonalDownBorder, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" IsEnabled="{Binding EnableDiagonalBorderCheckState, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Grid.Row="2" Grid.Column="2" TabIndex="12" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;216;14">
+                <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/BorderDiagonalDown_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;217;18" />
+            </ToggleButton>
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=PageMarginsPreviewControlTemplate}" TargetType="{x:Type dxspsi:PageMarginsPreviewControl}">
+        <Grid SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;223;10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;229;14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Margin="35,0,0,0" Grid.Row="0" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;241;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Margin="0,3,0,3" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormMarginTop, Converter={StaticResource stringIdConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;246;22" />
+                    <dxe:SpinEdit x:Name="edtTopMargin" Width="60" Height="20" Margin="0,0,0,5" HorizontalAlignment="Left" HorizontalContentAlignment="Left" Increment="0.1" IsTextEditable="False" MinValue="0" Value="{Binding TopMargin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;247;22" />
+                </Grid>
+                <Grid Margin="25,0,0,0" Grid.Row="0" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;249;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Margin="0,3,0,3" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormMarginHeader, Converter={StaticResource stringIdConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;254;22" />
+                    <dxe:SpinEdit x:Name="edtHeaderMargin" Width="60" Height="20" Margin="0,0,0,5" HorizontalAlignment="Left" HorizontalContentAlignment="Left" Increment="0.1" IsTextEditable="False" MinValue="0" Value="{Binding HeaderMargin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;255;22" />
+                </Grid>
+                <Grid Margin="0,0,25,0" Grid.Row="1" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;257;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,0,5" VerticalAlignment="Center" Orientation="Vertical" Grid.Row="0" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;265;22">
+                        <TextBlock Margin="0,3,0,3" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormMarginLeft, Converter={StaticResource stringIdConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;266;26" />
+                        <dxe:SpinEdit x:Name="edtLeftMargin" Width="60" Height="20" HorizontalAlignment="Left" HorizontalContentAlignment="Left" VerticalAlignment="Center" Increment="0.1" IsTextEditable="False" MinValue="0" Value="{Binding LeftMargin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;267;26" />
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row="1" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;270;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="130" />
+                    </Grid.RowDefinitions>
+                    <dxspsi:PageMarginsDrawingControlContainer x:Name="portraitOrientationContainer" BorderBrush="LightGray" BorderThickness="1" Width="100" Height="130" Grid.Row="0" Visibility="{Binding OrientationPortrait, Converter={StaticResource ResourceKey=BoolToVisibilityConverter}, ConverterParameter=HiddenOnFalse}">
+                        <dxspsi:PageMarginsDrawingControl />
+                    </dxspsi:PageMarginsDrawingControlContainer>
+                    <dxspsi:PageMarginsDrawingControlContainer x:Name="landscapeOrientationContainer" BorderBrush="LightGray" BorderThickness="1" Width="130" Height="100" Grid.Row="0" Visibility="{Binding OrientationPortrait, Converter={StaticResource InverseVisibilityConverter}}">
+                        <dxspsi:PageMarginsDrawingControl />
+                    </dxspsi:PageMarginsDrawingControlContainer>
+                </Grid>
+                <Grid Margin="25,0,0,0" Grid.Row="1" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;281;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="0,0,0,5" VerticalAlignment="Center" Orientation="Vertical" Grid.Row="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;285;22">
+                        <TextBlock Margin="0,3,0,3" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormMarginRight, Converter={StaticResource stringIdConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;286;26" />
+                        <dxe:SpinEdit x:Name="edtRightMargin" Width="60" Height="20" HorizontalAlignment="Left" HorizontalContentAlignment="Left" VerticalAlignment="Center" Increment="0.1" IsTextEditable="False" MinValue="0" Value="{Binding RightMargin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;287;26" />
+                    </StackPanel>
+                </Grid>
+                <Grid Margin="35,0,0,0" Grid.Row="2" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;290;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Margin="0,3,0,3" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormMarginBottom, Converter={StaticResource stringIdConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;295;22" />
+                    <dxe:SpinEdit x:Name="edtBottomMargin" Width="60" Height="20" HorizontalAlignment="Left" HorizontalContentAlignment="Left" Increment="0.1" IsTextEditable="False" MinValue="0" Value="{Binding BottomMargin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;296;22" />
+                </Grid>
+                <Grid Margin="25,0,0,0" Grid.Row="2" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;298;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Margin="0,3,0,3" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormMarginFooter, Converter={StaticResource stringIdConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;303;22" />
+                    <dxe:SpinEdit x:Name="edtFooterMargin" Width="60" Height="20" HorizontalAlignment="Left" HorizontalContentAlignment="Left" Increment="0.1" IsTextEditable="False" MinValue="0" Value="{Binding FooterMargin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;304;22" />
+                </Grid>
+            </Grid>
+            <Grid Grid.Row="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;307;14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Margin="0,3,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormMarginCenterOnPage, Converter={StaticResource stringIdConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;312;18" />
+                <Separator Margin="10,3,0,0" VerticalAlignment="Center" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;313;18" />
+            </Grid>
+            <StackPanel Margin="10,0,0,0" Orientation="Vertical" Grid.Row="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;315;14">
+                <dxe:CheckEdit Content="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormMarginHorizontally, Converter={StaticResource stringIdConverter}}" EditValue="{Binding CenterHorizontally, Mode=TwoWay}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;316;18" />
+                <dxe:CheckEdit Content="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormMarginVertically, Converter={StaticResource stringIdConverter}}" EditValue="{Binding CenterVertically, Mode=TwoWay}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;317;18" />
+            </StackPanel>
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=HeaderFooterEditControlTemplate}" TargetType="{x:Type dxspsi:HeaderFooterEditControl}">
+        <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;323;10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;332;14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterDescription, Converter={StaticResource stringIdConverter}}" TextWrapping="Wrap" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;337;18" />
+            </Grid>
+            <Grid Grid.Row="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;339;14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <TextBlock Margin="0,3,0,3" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterLeftHeader, Converter={StaticResource stringIdConverter}}" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;345;18" />
+                <TextBlock Margin="3,3,3,3" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterCenterHeader, Converter={StaticResource stringIdConverter}}" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;346;18" />
+                <TextBlock Margin="0,3,0,3" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterRightHeader, Converter={StaticResource stringIdConverter}}" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;347;18" />
+            </Grid>
+            <Grid Grid.Row="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;349;14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <dxe:TextEdit x:Name="edtLeftHeader" Margin="0,3,0,3" VerticalContentAlignment="Top" AcceptsReturn="True" Text="{Binding LeftHeader, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type dxspsi:HeaderFooterEditControl}}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;355;18" />
+                <dxe:TextEdit x:Name="edtCenterHeader" Margin="3,3,3,3" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" AcceptsReturn="True" Text="{Binding CenterHeader, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type dxspsi:HeaderFooterEditControl}}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;356;18" />
+                <dxe:TextEdit x:Name="edtRightHeader" Margin="0,3,0,3" HorizontalContentAlignment="Right" VerticalContentAlignment="Top" AcceptsReturn="True" Text="{Binding RightHeader, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type dxspsi:HeaderFooterEditControl}}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;357;18" />
+            </Grid>
+            <Grid Grid.Row="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;359;14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="btnPage" Width="30" Height="25" Margin="85,3,3,3" Padding="0" ToolTip="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterInsertPageNumber, Converter={StaticResource stringIdConverter}}" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;371;18">
+                    <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/InsertPageNumber_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;372;22" />
+                </Button>
+                <Button x:Name="btnPages" Width="30" Height="25" Margin="3,3,3,3" Padding="0" ToolTip="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterInsertNumberOfPages, Converter={StaticResource stringIdConverter}}" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;374;18">
+                    <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/InsertPageCount_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;375;22" />
+                </Button>
+                <Button x:Name="btnDate" Width="30" Height="25" Margin="30,3,3,3" Padding="0" ToolTip="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterInsertDate, Converter={StaticResource stringIdConverter}}" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;377;18">
+                    <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/InsertDate_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;378;22" />
+                </Button>
+                <Button x:Name="btnTime" Width="30" Height="25" Margin="3,3,3,3" Padding="0" ToolTip="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterInsertTime, Converter={StaticResource stringIdConverter}}" Grid.Column="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;380;18">
+                    <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/FormatNumberTime_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;381;22" />
+                </Button>
+                <Button x:Name="btnFilePath" Width="30" Height="25" Margin="30,3,3,3" Padding="0" ToolTip="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterInsertFilePath, Converter={StaticResource stringIdConverter}}" Grid.Column="4" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;383;18">
+                    <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/InsertFilePath_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;384;22" />
+                </Button>
+                <Button x:Name="btnFileName" Width="30" Height="25" Margin="3,3,3,3" Padding="0" ToolTip="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterInsertFileName, Converter={StaticResource stringIdConverter}}" Grid.Column="5" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;386;18">
+                    <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/InsertFileName_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;387;22" />
+                </Button>
+                <Button x:Name="btnSheetName" Width="30" Height="25" Margin="3,3,0,3" Padding="0" ToolTip="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterInsertSheetName, Converter={StaticResource stringIdConverter}}" Grid.Column="6" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;389;18">
+                    <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/SingleSheet_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;390;22" />
+                </Button>
+                <Button x:Name="btnInsertPicture" Width="30" Height="25" Margin="30,3,0,3" Padding="0" ToolTip="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterInsertPicture, Converter={StaticResource stringIdConverter}}" Grid.Column="7" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;392;18">
+                    <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/ImportImage_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;393;22" />
+                </Button>
+                <Button x:Name="btnFormatPicture" Width="30" Height="25" Margin="3,3,0,3" Padding="0" ToolTip="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterFormatPicture, Converter={StaticResource stringIdConverter}}" Grid.Column="8" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;395;18">
+                    <Image Stretch="None" Source="/DevExpress.Xpf.Spreadsheet.v17.1;component/Images/Image_16x16.png" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;396;22" />
+                </Button>
+            </Grid>
+            <Grid Grid.Row="4" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;399;14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <TextBlock Margin="0,3,0,3" HorizontalAlignment="Left" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterLeftFooter, Converter={StaticResource stringIdConverter}}" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;405;18" />
+                <TextBlock Margin="0,3,0,3" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterCenterFooter, Converter={StaticResource stringIdConverter}}" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;406;18" />
+                <TextBlock Margin="0,3,0,3" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_HeaderFooterRightFooter, Converter={StaticResource stringIdConverter}}" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;407;18" />
+            </Grid>
+            <Grid Grid.Row="5" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;409;14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <dxe:TextEdit x:Name="edtLeftFooter" Margin="0,3,3,0" VerticalContentAlignment="Top" AcceptsReturn="True" Text="{Binding LeftFooter, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type dxspsi:HeaderFooterEditControl}}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;415;18" />
+                <dxe:TextEdit x:Name="edtCenterFooter" Margin="3,3,3,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" AcceptsReturn="True" Text="{Binding CenterFooter, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type dxspsi:HeaderFooterEditControl}}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;416;18" />
+                <dxe:TextEdit x:Name="edtRightFooter" Margin="3,3,0,0" HorizontalContentAlignment="Right" VerticalContentAlignment="Top" AcceptsReturn="True" Text="{Binding RightFooter, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type dxspsi:HeaderFooterEditControl}}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;417;18" />
+            </Grid>
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=HeaderFooterPreviewControlTemplate}" TargetType="{x:Type dxspsi:HeaderFooterPreviewControl}">
+        <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;423;10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <dxe:TextEdit Margin="0,3,3,0" VerticalContentAlignment="Top" AcceptsReturn="True" IsReadOnly="True" Text="{Binding HeaderFooterLeftValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type dxspsi:HeaderFooterPreviewControl}}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;429;14" />
+            <dxe:TextEdit Margin="3,3,3,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Top" AcceptsReturn="True" IsReadOnly="True" Text="{Binding HeaderFooterCenterValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type dxspsi:HeaderFooterPreviewControl}}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;430;14" />
+            <dxe:TextEdit Margin="3,3,0,0" HorizontalContentAlignment="Right" VerticalContentAlignment="Top" AcceptsReturn="True" IsReadOnly="True" Text="{Binding HeaderFooterRightValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type dxspsi:HeaderFooterPreviewControl}}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" Grid.Column="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;431;14" />
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=PageSetupPrintButtonsControlTemplate}" TargetType="{x:Type dxspsi:PageSetupPrintButtonsControl}">
+        <StackPanel Height="Auto" HorizontalAlignment="Right" VerticalAlignment="Bottom" Orientation="Horizontal" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;436;10">
+            <Button x:Name="btnPrint" MinWidth="60" Margin="0,0,0,0" Content="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormPagePrint, Converter={StaticResource stringIdConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;437;14" />
+            <Button x:Name="btnPrintPreview" MinWidth="60" Margin="10,0,0,0" Content="{Binding Source={StaticResource stringIdConverter}, ConverterParameter=Caption_PageSetupFormPagePrintPreview, Converter={StaticResource stringIdConverter}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;438;14" />
+        </StackPanel>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="{themes:SpreadsheetThemeKey ResourceKey=GroupControlTemplate}" TargetType="{x:Type dxspsi:WorksheetGroupControl}">
+        <dxspsi:GroupPanel LayoutInfo="{Binding Path=(dxspsi:SpreadsheetViewControl.ActiveSpreadsheetView).LayoutInfo, RelativeSource={RelativeSource Self}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;443;10" />
+    </ControlTemplate>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.FormatBorderControl}" TargetType="{x:Type dxspsi:FormatBorderControl}">
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=FormatBorderControlTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.PageMarginsPreviewControl}" TargetType="{x:Type dxspsi:PageMarginsPreviewControl}">
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=PageMarginsPreviewControlTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.HeaderFooterEditControl}" TargetType="{x:Type dxspsi:HeaderFooterEditControl}">
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=HeaderFooterEditControlTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.HeaderFooterPreviewControl}" TargetType="{x:Type dxspsi:HeaderFooterPreviewControl}">
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=HeaderFooterPreviewControlTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.PageSetupPrintButtonsControl}" TargetType="{x:Type dxspsi:PageSetupPrintButtonsControl}">
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=PageSetupPrintButtonsControlTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.SpreadsheetFormulaBarControl}" TargetType="{x:Type dxsps:SpreadsheetFormulaBarControl}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="MinHeight" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=FormulaBarControlMinHeight}}" />
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=FormulaBarControlTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.CellControl}" TargetType="{x:Type dxspsi:CellControl}">
+        <Setter Property="Focusable" Value="False" />
+    </Style>
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.VisualFeedbackControl}" TargetType="{x:Type dxspsi:VisualFeedbackControl}">
+        <Setter Property="LineBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=VisualFeedbackLineBrush}}" />
+    </Style>
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.WorksheetBackgroundControl}" TargetType="{x:Type dxspsi:WorksheetBackgroundControl}">
+        <Setter Property="Focusable" Value="False" />
+    </Style>
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.WorksheetLineControl}" TargetType="{x:Type dxspsi:WorksheetLineControl}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FrozenSeparatorBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=FrozenSeparatorBrush}}" />
+        <Setter Property="GridLinesColor" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GridLinesColor}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.CellPresenter}" TargetType="{x:Type dxspsi:CellPresenter}">
+        <Setter Property="ToolTip" Value="{Binding CellToolTip, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="ToolTipService.IsEnabled" Value="{Binding ShowCellToolTip, RelativeSource={RelativeSource Self}}" />
+    </Style>
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.TabSelectorItem}" TargetType="{x:Type dxspsi:TabSelectorItem}">
+        <Setter Property="IsTabStop" Value="False" />
+    </Style>
+    <Style x:Key="{themes:SpreadsheetThemeKey ResourceKey=HorizontalHeadersControlStyle}" TargetType="{x:Type dxspsi:WorksheetHeadersControl}">
+        <Setter Property="ItemTemplate" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=HorizontalHeaderItem}}" />
+    </Style>
+
+    <Style x:Key="{themes:SpreadsheetThemeKey ResourceKey=VerticalHeadersControlStyle}" TargetType="{x:Type dxspsi:WorksheetHeadersControl}">
+        <Setter Property="ItemTemplate" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=VerticalHeaderItem}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.WorksheetHeadersControl}" TargetType="{x:Type dxspsi:WorksheetHeadersControl}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=HeadersControlTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.WorksheetGroupControl}" TargetType="{x:Type dxspsi:WorksheetGroupControl}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GroupControlTemplate}}" />
+    </Style>
+    <Style x:Key="{themes:SpreadsheetThemeKey ResourceKey=GroupControlStyle}" TargetType="{x:Type dxspsi:WorksheetGroupControl}">
+        <Setter Property="ButtonTemplate" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GroupButtonTemplate}}" />
+        <Setter Property="DotBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GroupDotBrush}}" />
+        <Setter Property="DotThickness" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GroupDotThickness}}" />
+        <Setter Property="HeaderTemplate" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GroupHeaderTemplate}}" />
+        <Setter Property="LineBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GroupLineBrush}}" />
+        <Setter Property="LineThickness" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GroupLineThickness}}" />
+    </Style>
+
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.SpreadsheetTabSelector}" TargetType="{x:Type dxspsi:SpreadsheetTabSelector}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=TabSelectorTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.WorksheetControl}" TargetType="{x:Type dxspsi:WorksheetControl}">
+        <Setter Property="CellTemplate" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=CellControlContentTemplate}}" />
+        <Setter Property="ConditionalFormattingDataBarTemplate" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=ConditionalFormattingDataBarCellTemplate}}" />
+        <Setter Property="ConditionalFormattingIconTemplate" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=ConditionalFormattingIconCellTemplate}}" />
+        <Setter Property="HeaderHeight" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=DefaultHeaderHeight}}" />
+        <Setter Property="HeaderWidth" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=DefaultHeaderWidth}}" />
+        <Setter Property="IsManipulationEnabled" Value="True" />
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=WorksheetTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.SpreadsheetViewControl}" TargetType="{x:Type dxspsi:SpreadsheetViewControl}">
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=ViewControlTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.SpreadsheetControl}" TargetType="{x:Type dxsps:SpreadsheetControl}">
+        <Setter Property="Background" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=SpreadsheetBackgroundBrush}}" />
+        <Setter Property="Foreground" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=SpreadsheetForegroundBrush}}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=SpreadsheetBorderBrush}}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=SpreadsheetBorderThickness}}" />
+        
+        <Setter Property="CellToolTip">
+            <Setter.Value>
+                <dxmvvm:ValueFactory>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Cell.DisplayText}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;550;26" />
+                    </DataTemplate>
+                </dxmvvm:ValueFactory>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=Template}}" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Trigger.Setters>
+                    <Setter Property="Opacity" Value="0.65" />
+                </Trigger.Setters>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.SpreadsheetDefaultBarItemDataTemplates}" TargetType="{x:Type dxsps:SpreadsheetDefaultBarItemDataTemplates}">
+        <Setter Property="ChartLayoutGalleryGroupTemplate">
+            <Setter.Value>
+                <DataTemplate DataType="dxb:GalleryItemGroup">
+                    <ContentControl dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Spreadsheet\Generic\DefaultStyles.xaml;571;22">
+                        <dxb:GalleryItemGroup Caption="{Binding Caption}" ItemsSource="{Binding Items}">
+                            <dxb:GalleryItemGroup.ItemTemplate>
+                                <DataTemplate DataType="dxb:GalleryItem">
+                                    
+                                    <dxb:GalleryItem Caption="{Binding Caption}" Command="{Binding Command}" CommandParameter="{Binding CommandParameter}" Description="{Binding Description}" Glyph="{Binding Image}" Hint="{Binding Hint}" />
+                                </DataTemplate>
+                            </dxb:GalleryItemGroup.ItemTemplate>
+                        </dxb:GalleryItemGroup>
+                    </ContentControl>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="CheckEditTemplate" Value="{Binding OfficeDefaultBarItemDataTemplates.CheckEditTemplate, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="MarginBarItemContentTemplate" Value="{Binding OfficeDefaultBarItemDataTemplates.MarginBarItemContentTemplate, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="PaperKindBarItemContentTemplate" Value="{Binding OfficeDefaultBarItemDataTemplates.PaperKindBarItemContentTemplate, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Template" Value="{Binding OfficeDefaultBarItemDataTemplates.Template, RelativeSource={RelativeSource Self}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.WorksheetIndicatorControl}" TargetType="{x:Type dxspsi:WorksheetIndicatorControl}">
+        <Setter Property="CommentIndicatorBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=CommentIndicatorBrush}}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IndicatorWidth" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=IndicatorWidth}}" />
+        <Setter Property="NumberIndicatorBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=NumberIndicatorBrush}}" />
+    </Style>
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.WorksheetCommentPanel}" TargetType="{x:Type dxspsi:WorksheetCommentPanel}">
+        <Setter Property="CommentLineBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=CommentLineBrush}}" />
+        <Setter Property="CommentLineWidth" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=CommentLineWidth}}" />
+        <Setter Property="Focusable" Value="False" />
+    </Style>
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.CommentItem}" TargetType="{x:Type dxspsi:CommentItem}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=CommentTemplate}}" />
+    </Style>
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.XpfCommentInplaceEditor}" TargetType="{x:Type dxspsi:XpfCommentInplaceEditor}">
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="IsReadOnly" Value="False" />
+        <Setter Property="Template" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=CommentTemplate}}" />
+    </Style>
+
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.WorksheetDataValidationPanel}" TargetType="{x:Type dxspsi:WorksheetDataValidationPanel}">
+        <Setter Property="DataValidationBackgroundBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=AutoFilterBackgroundBrush}}" />
+        <Setter Property="DataValidationBorderColor" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=GridLinesColor}}" />
+        <Setter Property="DataValidationCircleBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=DataValidationCircleBrush}}" />
+        <Setter Property="DataValidationCircleWidth" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=DataValidationCircleWidth}}" />
+        <Setter Property="DataValidationMessageBackgroudBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=DataValidationMessageBackgroudBrush}}" />
+        <Setter Property="DataValidationMessageBorderBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=DataValidationMessageBorderBrush}}" />
+        <Setter Property="DataValidationMessageBorderWidth" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=DataValidationMessageBorderWidth}}" />
+        <Setter Property="DataValidationMessageForeBrush" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=DataValidationMessageForeBrush}}" />
+        <Setter Property="Focusable" Value="True" />
+    </Style>
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Spreadsheet.Internal.ReferenceEdit}" TargetType="{x:Type dxspsi:ReferenceEdit}" BasedOn="{StaticResource {dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Editors.ButtonEdit}}">
+        <Setter Property="AllowDefaultButton" Value="False" />
+        <Setter Property="CollapseButtonTemplate" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=ReferenceEditCollapseButtonTemplate}}" />
+        <Setter Property="ExpandButtonTemplate" Value="{DynamicResource {themes:SpreadsheetThemeKey ResourceKey=ReferenceEditExpandButtonTemplate}}" />
+    </Style>
+</ResourceDictionary>

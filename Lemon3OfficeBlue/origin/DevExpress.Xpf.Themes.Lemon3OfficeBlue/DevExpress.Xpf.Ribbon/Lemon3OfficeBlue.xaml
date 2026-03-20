@@ -1,0 +1,73 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxc="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars" xmlns:dxbt="http://schemas.devexpress.com/winfx/2008/xaml/bars/themekeys" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon" xmlns:dxrt="http://schemas.devexpress.com/winfx/2008/xaml/ribbon/themekeys" xmlns:dxcn="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm">
+    <!--BEGIN WPF-->
+    <ResourceDictionary.MergedDictionaries>
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/BarItems.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/DropDownGallery.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/InRibbonGallery.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/QuickAccessToolbar.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/Ribbon.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/RibbonHeader.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/RibbonPage.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/RibbonPageCategory.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/RibbonPageGroup.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/RibbonStatusBar.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/BackstageButtonItem.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/BackstageTabItem.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/BackstageSeparatorItem.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/BackstageView.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/ApplicationMenu.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/ApplicationButton.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/RibbonWindow.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/RibbonAeroWindow.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/DXTreeView.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Ribbon/Lemon3OfficeBlue/DXTreeViewItem.xaml" />
+        <!--
+          skipped
+          Source ={dxc:RibbonResource Themes/Lemon3OfficeBlue/RibbonWindow.xaml, DenyXBAP=True}
+          ignoreSource = RibbonWindow.xaml, DenyXBAP=True-->
+    </ResourceDictionary.MergedDictionaries>
+    <!--END WPF-->
+    <SolidColorBrush x:Key="ThemeColorsThemeKey_WhiteForegroundColor" Color="#FF1E395B" cs:Name="SolidColorBrush_0001" />
+    <SolidColorBrush x:Key="ThemeColorsThemeKey_BlackForegroundColor" Color="#FF1E395B" cs:Name="SolidColorBrush_0002" />
+    <!--#include ..\DevExpress.Xpf.Core\DevExpress.Xpf.Core\Bars\Themes\Lemon3OfficeBlue\SubMenuBarControl.xaml-->
+    <!--#include \Lemon3OfficeBlue\BarItems.xaml-->
+    <!--#include \Lemon3OfficeBlue\DropDownGallery.xaml-->
+    <!--#include \Lemon3OfficeBlue\InRibbonGallery.xaml-->
+    <!--#include \Lemon3OfficeBlue\QuickAccessToolbar.xaml-->
+    <!--#include \Lemon3OfficeBlue\Ribbon.xaml-->
+    <!--#include \Lemon3OfficeBlue\RibbonHeader.xaml-->
+    <!--#include \Lemon3OfficeBlue\RibbonPage.xaml-->
+    <!--#include \Lemon3OfficeBlue\RibbonPageCategory.xaml-->
+    <!--#include \Lemon3OfficeBlue\RibbonPageGroup.xaml-->
+    <!--#include \Lemon3OfficeBlue\RibbonStatusBar.xaml-->
+    <!--#include \Lemon3OfficeBlue\BackstageButtonItem.xaml-->
+    <!--#include \Lemon3OfficeBlue\BackstageTabItem.xaml-->
+    <!--#include \Lemon3OfficeBlue\BackstageSeparatorItem.xaml-->
+    <!--#include \Lemon3OfficeBlue\BackstageView.xaml-->
+    <!--#include \Lemon3OfficeBlue\ApplicationMenu.xaml-->
+    <!--#include \Lemon3OfficeBlue\ApplicationButton.xaml-->
+    <!--#include \Lemon3OfficeBlue\DXTreeView.xaml-->
+    <!--#include \Lemon3OfficeBlue\DXTreeViewItem.xaml-->
+    <!--#include ..\DevExpress.Xpf.Core\DevExpress.Xpf.Core\Bars\Themes\Lemon3OfficeBlue\BarControl.xaml-->
+    <!--#include ..\DevExpress.Xpf.Core\DevExpress.Xpf.Core\Bars\Themes\Lemon3OfficeBlue\SubMenuBarControl.xaml-->
+    <!--#include ..\DevExpress.Xpf.Core\DevExpress.Xpf.Core\Bars\Themes\Generic\SubMenuBarControl.xaml-->
+    <!--#include \Generic\BarItems.xaml-->
+    <!--#include \Generic\DropDownGallery.xaml-->
+    <!--#include \Generic\InRibbonGallery.xaml-->
+    <!--#include \Generic\QuickAccessToolbar.xaml-->
+    <!--#include \Generic\Ribbon.xaml-->
+    <!--#include \Generic\RibbonHeader.xaml-->
+    <!--#include \Generic\RibbonPage.xaml-->
+    <!--#include \Generic\RibbonPageCategory.xaml-->
+    <!--#include \Generic\RibbonPageGroup.xaml-->
+    <!--#include \Generic\RibbonStatusBar.xaml-->
+    <!--#include \Generic\BackstageButtonItem.xaml-->
+    <!--#include \Generic\BackstageTabItem.xaml-->
+    <!--#include \Generic\BackstageSeparatorItem.xaml-->
+    <!--#include \Generic\BackstageView.xaml-->
+    <!--#include \Generic\ApplicationMenu.xaml-->
+    <!--#include \Generic\ApplicationButton.xaml-->
+    <!--#include \Generic\DXTreeView.xaml-->
+    <!--#include \Generic\DXTreeViewItem.xaml-->
+    <!--#include \Generic\IndependentPart.xaml-->
+</ResourceDictionary>

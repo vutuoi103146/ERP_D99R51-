@@ -1,0 +1,92 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid" xmlns:dxgt="http://schemas.devexpress.com/winfx/2008/xaml/grid/themekeys" xmlns:dxgcore="http://schemas.devexpress.com/winfx/2008/xaml/grid" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" mc:Ignorable="cs" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <ControlTemplate x:Key="{dxgt:GridControlThemeKey ResourceKey=ErrorPanelTemplate}" TargetType="dxg:ErrorPanel">
+        <Grid Margin="5,5,5,5" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;3;10">
+            <Border x:Name="Shadow" Background="#BF80838F" Margin="6,6,-6,-6" CornerRadius="2" cs:Name="Border_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;4;14" />
+            <Border Padding="1" CornerRadius="2" Background="#FF849DBD" cs:Name="Border_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;5;14">
+                <Border Padding="8,3,8,4" CornerRadius="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;6;18">
+                    <Border.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0453">
+                            <GradientStop Color="#FFEFF5FB" Offset="0" cs:Name="GradientStop_0001" />
+                            <GradientStop Color="#FFD1E0EF" Offset="1" cs:Name="GradientStop_0002" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid Width="247" Margin="5,5,5,18" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;13;22">
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Padding="9,3,0,0" Foreground="#FF1E395B" Text="Error" Grid.Row="0" Grid.Column="1" TextAlignment="Left" FontSize="18" cs:Name="TextBlock_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;22;26" />
+                        <Image x:Name="icon" Grid.RowSpan="2" Stretch="None" VerticalAlignment="Top" HorizontalAlignment="Left" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;23;26">
+                            <Image.Source>
+                                <Binding Source="DevExpress.Xpf.Core.Core.Images.ErrorIcon.png" Converter="{dx:EmbeddedResourceImageConverter}" />
+                            </Image.Source>
+                        </Image>
+                        <TextBlock Padding="9,3,0,0" Foreground="#FF1E395B" Text="{Binding}" Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" TextAlignment="Left" cs:Name="TextBlock_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;28;26" />
+                    </Grid>
+                </Border>
+            </Border>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxgt:GridControlThemeKey ResourceKey=BorderTemplate}" TargetType="{x:Type ContentControl}">
+        <Border Background="#FF849DBD" cs:Name="Border_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;35;10">
+            <Border.Padding>
+                <Binding Path="(dxg:GridBorderHelper.ShowBorder)" RelativeSource="{RelativeSource TemplatedParent}">
+                    <Binding.Converter>
+                        <dxcore_unique_xmlns:BoolToObjectConverter FalseValue="0" TrueValue="1" />
+                    </Binding.Converter>
+                </Binding>
+            </Border.Padding>
+            <Border Background="#FFCFDDEE" cs:Name="Border_0004" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;43;14">
+                <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;44;18" />
+            </Border>
+        </Border>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxgt:GridControlThemeKey ResourceKey=Template}" TargetType="{x:Type dxg:DataControlBase}">
+        <!--BEGIN WPF-->
+        <AdornerDecorator dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;50;10">
+            <!--END WPF-->
+            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;52;14">
+                <dxcore_unique_xmlns:DXArranger dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;53;18">
+                    <dxgcore:DXGridThemesLoader x:Name="PART_ThemesLoader" dxgcore:GridBorderHelper.ShowBorder="{Binding Path=ShowBorder, RelativeSource={RelativeSource TemplatedParent}}" Template="{DynamicResource {dxgt:GridControlThemeKey ResourceKey=BorderTemplate}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;54;22" />
+                </dxcore_unique_xmlns:DXArranger>
+                <dxgcore:ErrorPanel x:Name="PART_ErrorPanel" Visibility="Collapsed" />
+                <dxcore_unique_xmlns:WaitIndicator x:Name="PART_LoadingPanel" DeferedVisibility="{TemplateBinding ShowLoadingPanel}" Style="{Binding Path=View.WaitIndicatorStyle, RelativeSource={RelativeSource TemplatedParent}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;57;18" />
+            </Grid>
+            <!--BEGIN WPF-->
+        </AdornerDecorator>
+        <!--END WPF-->
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxgt:GridControlThemeKey ResourceKey=FocusedGroupRowBorderTemplate}">
+        <Rectangle StrokeDashArray="2 2" Stroke="#FF1E395B" StrokeThickness="1" Margin="1,1,1,2" cs:Name="Rectangle_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;64;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxgt:GridControlThemeKey ResourceKey=VerticalFocusedGroupRowBorderTemplate}">
+        <Rectangle StrokeDashArray="2 2" Stroke="#FF1E395B" StrokeThickness="1" Margin="1,1,2,1" cs:Name="Rectangle_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;67;10" />
+    </ControlTemplate>
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Grid.DetailHeaderControl}" TargetType="{x:Type dxg:DetailHeaderControl}">
+        <Setter Property="Foreground" Value="#FF1E395B" cs:Name="Setter_0001" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Template" Value="{DynamicResource {dxgt:GridControlThemeKey ResourceKey=DetailHeaderControlTemplate}}" />
+    </Style>
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Grid.GroupPanelCaptionControl}" TargetType="{x:Type dxg:GroupPanelCaptionControl}">
+        <Setter Property="Foreground" Value="#FF1E395B" cs:Name="Setter_0002" />
+        <Setter Property="Template" Value="{DynamicResource {dxgt:GridControlThemeKey ResourceKey=GroupPanelCaptionTemplate}}" />
+    </Style>
+    <ControlTemplate x:Key="{dxgt:GridControlThemeKey ResourceKey=FocusedRowBorderTemplate}">
+        <Rectangle StrokeDashArray="2 2" Stroke="#FF849DBD" StrokeThickness="1" cs:Name="Rectangle_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;79;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxgt:GridControlThemeKey ResourceKey=FocusedCellBorderTemplate}">
+        <Rectangle StrokeDashArray="2 2" Stroke="#FF849DBD" StrokeThickness="1" Margin="0,0,1,0" cs:Name="Rectangle_0004" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;82;10" />
+    </ControlTemplate>
+    <!--BEGIN WPF-->
+    <ControlTemplate x:Key="{dxgt:GridControlThemeKey ResourceKey=FocusedCellBorderCardViewTemplate}">
+        <Rectangle StrokeDashArray="2 2" Stroke="#FF849DBD" StrokeThickness="1" Margin="1" cs:Name="Rectangle_0005" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;86;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxgt:GridControlThemeKey ResourceKey=FocusedCardBorderTemplate}">
+        <Rectangle StrokeDashArray="2 2" Stroke="#FF849DBD" StrokeThickness="1" cs:Name="Rectangle_0006" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Grid\Lemon3OfficeBlue\GridControl.xaml;89;10" />
+    </ControlTemplate>
+    <!--END WPF-->
+</ResourceDictionary>

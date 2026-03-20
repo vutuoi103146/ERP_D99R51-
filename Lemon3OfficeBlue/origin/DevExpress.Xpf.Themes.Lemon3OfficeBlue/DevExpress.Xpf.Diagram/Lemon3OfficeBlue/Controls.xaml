@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxdiag="http://schemas.devexpress.com/winfx/2008/xaml/diagram" xmlns:dxdiagt="http://schemas.devexpress.com/winfx/2008/xaml/diagram/themekeys" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" mc:Ignorable="cs">
+    <Thickness x:Key="{dxdiagt:ControlsThemeKeys ResourceKey=PageBorderThickness}">1</Thickness>
+    <sys:Double x:Key="{dxdiagt:RulerThemeKey ResourceKey=Size}">21</sys:Double>
+    <sys:Double x:Key="{dxdiagt:DiagramDesignerControlThemeKeys ResourceKey=FontFamilyEditorWidth}">100</sys:Double>
+    <sys:Double x:Key="{dxdiagt:DiagramDesignerControlThemeKeys ResourceKey=FontSizeEditorWidth}">50</sys:Double>
+    <ControlTemplate x:Key="{dxdiagt:DiagramControlThemeKeys ResourceKey=BackgroundTemplate}" TargetType="ContentControl">
+        <Border Background="{TemplateBinding Background}">
+            <ContentPresenter />
+        </Border>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxdiagt:DiagramControlThemeKeys ResourceKey=PageBackgroundTemplate}" TargetType="ContentControl">
+        <Grid>
+            <Grid x:Name="Shadow">
+                <Border Background="#FF000000" Opacity="0.05" cs:Name="Border_0001" />
+                <Border Background="#FF000000" Margin="-1" CornerRadius="12" Opacity="0.03" cs:Name="Border_0002" />
+                <Border Background="#FF000000" Margin="-2" CornerRadius="13" Opacity="0.03" cs:Name="Border_0003" />
+                <Border Background="#FF000000" Margin="-3" CornerRadius="14" Opacity="0.02" cs:Name="Border_0004" />
+                <Border Background="#FF000000" Margin="-4" CornerRadius="15" Opacity="0.02" cs:Name="Border_0005" />
+                <Border Background="#FF000000" Margin="-5" CornerRadius="16" Opacity="0.02" cs:Name="Border_0006" />
+                <Border Background="#FF000000" Margin="-6" CornerRadius="17" Opacity="0.01" cs:Name="Border_0007" />
+                <Border Background="#FF000000" Margin="-7" CornerRadius="18" Opacity="0.01" cs:Name="Border_0008" />
+                <Border Background="#FF000000" Margin="-8" CornerRadius="19" Opacity="0.01" cs:Name="Border_0009" />
+                <Border Background="#FF000000" Margin="-9" CornerRadius="20" Opacity="0.01" cs:Name="Border_0010" />
+                <Border Background="#FF000000" Margin="-10" CornerRadius="21" Opacity="0.01" cs:Name="Border_0011" />
+            </Grid>
+            <Border Background="{TemplateBinding Background}" BorderBrush="#3F484848" BorderThickness="{TemplateBinding BorderThickness}" cs:Name="Border_0012">
+                <Grid>
+                    <ContentPresenter ClipToBounds="True" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ControlTemplate>
+    <DataTemplate x:Key="{dxdiagt:AdornersThemeKeys ResourceKey=SizeSnapLineTemplate}">
+        <Grid>
+            <Path Stroke="{DynamicResource {dxdiagt:AdornersThemeKeys ResourceKey=SnapLineBrush}}" Fill="{DynamicResource {dxdiagt:AdornersThemeKeys ResourceKey=SnapLineBrush}}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="1,3,0,0" Data="M0,0 L6,-3 L6,3 z" />
+            <Path Stroke="{DynamicResource {dxdiagt:AdornersThemeKeys ResourceKey=SnapLineBrush}}" Fill="{DynamicResource {dxdiagt:AdornersThemeKeys ResourceKey=SnapLineBrush}}" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,3,1,0" Data="M0,0 L-6,-3 L-6,3 z" />
+            <Border Height="1" Background="{DynamicResource {dxdiagt:AdornersThemeKeys ResourceKey=SnapLineBrush}}" VerticalAlignment="Center" />
+            <Border BorderBrush="{DynamicResource {dxdiagt:AdornersThemeKeys ResourceKey=SnapLineBrush}}" VerticalAlignment="Stretch" BorderThickness="1,0,1,0" />
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

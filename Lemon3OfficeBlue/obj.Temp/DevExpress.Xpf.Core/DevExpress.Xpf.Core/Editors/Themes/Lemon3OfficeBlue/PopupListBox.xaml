@@ -1,0 +1,147 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors" xmlns:dxei="http://schemas.devexpress.com/winfx/2008/xaml/editors/internal" xmlns:dxet="http://schemas.devexpress.com/winfx/2008/xaml/editors/themekeys" xmlns:dxep="http://schemas.devexpress.com/winfx/2008/xaml/editors" xmlns:dxcn="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    
+    <ResourceDictionary.MergedDictionaries>
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Core/DevExpress.Xpf.Core/Themes/StandardControls/Brushes.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Core/DevExpress.Xpf.Core/Editors/Themes/Lemon3OfficeBlue/Brushes.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Core/DevExpress.Xpf.Core/Editors/Themes/Generic/PopupListBox.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+    
+    <dxcore_unique_xmlns:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    <ControlTemplate x:Key="{dxet:EditorListBoxThemeKey ResourceKey=ItemTemplate}" TargetType="{x:Type dxe:ListBoxEditItem}">
+        <Grid x:Name="Root" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;11;10">
+            <Grid.Resources>
+                <DataTemplate x:Key="HoverTemplate">
+                    <dx:DXBorder CornerRadius="2" Padding="1" Visibility="{Binding Path=(dxe:BaseEdit.OwnerEdit).AllowItemHighlighting, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource TemplatedParent}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;14;22">
+                        <dx:DXBorder.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0212">
+                                <GradientStop Color="#FFECC757" Offset="0" cs:Name="GradientStop_0001" />
+                                <GradientStop Color="#FFF1D449" Offset="1" cs:Name="GradientStop_0002" />
+                            </LinearGradientBrush>
+                        </dx:DXBorder.Background>
+                        <dx:DXBorder Padding="1" CornerRadius="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;21;26">
+                            <dx:DXBorder.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0213">
+                                    <GradientStop Color="#FFFCF7E4" Offset="0" cs:Name="GradientStop_0003" />
+                                    <GradientStop Color="#FFFCF8E7" Offset="1" cs:Name="GradientStop_0004" />
+                                </LinearGradientBrush>
+                            </dx:DXBorder.Background>
+                            <dx:DXBorder CornerRadius="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;28;30">
+                                <dx:DXBorder.Background>
+                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0214">
+                                        <GradientStop Color="#FFF8EBB2" Offset="0" cs:Name="GradientStop_0005" />
+                                        <GradientStop Color="#FFFCF7E4" Offset="1" cs:Name="GradientStop_0006" />
+                                        <GradientStop Color="#FFFFE575" Offset="0.5" cs:Name="GradientStop_0007" />
+                                    </LinearGradientBrush>
+                                </dx:DXBorder.Background>
+                            </dx:DXBorder>
+                        </dx:DXBorder>
+                    </dx:DXBorder>
+                </DataTemplate>
+                <DataTemplate x:Key="SelectedTemplate">
+                    <dx:DXBorder CornerRadius="2" Padding="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;41;22">
+                        <dx:DXBorder.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0215">
+                                <GradientStop Color="#FFC28E35" Offset="0" cs:Name="GradientStop_0008" />
+                                <GradientStop Color="#FFC2A44D" Offset="1" cs:Name="GradientStop_0009" />
+                            </LinearGradientBrush>
+                        </dx:DXBorder.Background>
+                        <dx:DXBorder CornerRadius="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;48;26">
+                            <dx:DXBorder.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0216">
+                                    <GradientStop Color="#FFFFE575" Offset="0" cs:Name="GradientStop_0010" />
+                                    <GradientStop Color="#FFF8EBB2" Offset="1" cs:Name="GradientStop_0011" />
+                                    <GradientStop Color="#FFFFD86C" Offset="0.5" cs:Name="GradientStop_0012" />
+                                </LinearGradientBrush>
+                            </dx:DXBorder.Background>
+                        </dx:DXBorder>
+                    </dx:DXBorder>
+                </DataTemplate>
+                <DataTemplate x:Key="InactiveSelectedTemplate">
+                    <dx:DXBorder CornerRadius="2" Padding="1" Opacity="0.35" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;60;22">
+                        <dx:DXBorder.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0217">
+                                <GradientStop Color="#FFC28E35" Offset="0" cs:Name="GradientStop_0013" />
+                                <GradientStop Color="#FFC28E35" Offset="1" cs:Name="GradientStop_0014" />
+                            </LinearGradientBrush>
+                        </dx:DXBorder.Background>
+                        <dx:DXBorder CornerRadius="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;67;26">
+                            <dx:DXBorder.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0218">
+                                    <GradientStop Color="#FFFFE575" Offset="0" cs:Name="GradientStop_0015" />
+                                    <GradientStop Color="#FFF8EBB2" Offset="1" cs:Name="GradientStop_0016" />
+                                    <GradientStop Color="#FFFFD86C" Offset="0.5" cs:Name="GradientStop_0017" />
+                                </LinearGradientBrush>
+                            </dx:DXBorder.Background>
+                        </dx:DXBorder>
+                    </dx:DXBorder>
+                </DataTemplate>
+            </Grid.Resources>
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="MouseOver" />
+                    <VisualState x:Name="Disabled">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity" Duration="0" To="0.35" />
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="SelectionStates">
+                    <VisualState x:Name="Unselected" />
+                    <VisualState x:Name="Selected">
+                        <Storyboard />
+                    </VisualState>
+                    <VisualState x:Name="SelectedUnfocused">
+                        <Storyboard />
+                    </VisualState>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="FocusStates">
+                    <VisualState x:Name="Focused">
+                        <Storyboard />
+                    </VisualState>
+                    <VisualState x:Name="Unfocused" />
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;105;14">
+                <Rectangle x:Name="FocusVisual" StrokeThickness="1" Stroke="#FF000000" StrokeDashArray="1 2" SnapsToDevicePixels="True" Opacity="0" cs:Name="Rectangle_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;106;18" />
+                <ContentPresenter x:Name="InactiveSelectedState" ContentTemplate="{StaticResource InactiveSelectedTemplate}" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;107;18" />
+                <ContentPresenter x:Name="HoverState" ContentTemplate="{StaticResource HoverTemplate}" Opacity="0" Visibility="{Binding Path=(dxe:BaseEdit.OwnerEdit).AllowItemHighlighting, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource TemplatedParent}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;108;18" />
+                <ContentPresenter x:Name="SelectedState" ContentTemplate="{StaticResource SelectedTemplate}" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;109;18" />
+                <ContentPresenter x:Name="FocusedState" ContentTemplate="{StaticResource SelectedTemplate}" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;110;18" />
+            </Grid>
+            <DockPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" LastChildFill="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;112;14">
+                <dxei:ImagePresenter Padding="{StaticResource {dxet:ComboBoxEditThemeKey ResourceKey=SelectedItemImagePadding}}" DockPanel.Dock="Left" />
+                <ContentPresenter x:Name="contentPresenter" Margin="{StaticResource {dxet:ComboBoxEditThemeKey ResourceKey=SelectedItemContentPadding}}" Width="Auto" Height="Auto" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\PopupListBox.xaml;114;18" />
+            </DockPanel>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="SelectedState" Property="Opacity" Value="0" />
+                <Setter TargetName="HoverState" Property="Opacity" Value="0" />
+                <Setter TargetName="FocusVisual" Property="Opacity" Value="1" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="SelectedState" Property="Opacity" Value="0" />
+                <Setter TargetName="HoverState" Property="Opacity" Value="1" />
+                <Setter TargetName="FocusVisual" Property="Opacity" Value="0" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="SelectedState" Property="Opacity" Value="1" />
+                <Setter TargetName="HoverState" Property="Opacity" Value="0" />
+                <Setter TargetName="FocusVisual" Property="Opacity" Value="0" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsSelected" Value="True" />
+                    <Condition Property="IsFocused" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="SelectedState" Property="Opacity" Value="0.6" />
+                <Setter TargetName="HoverState" Property="Opacity" Value="0" />
+                <Setter TargetName="FocusVisual" Property="Opacity" Value="0" />
+            </MultiTrigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{StaticResource ListBoxItem.DisabledState.Foreground}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+</ResourceDictionary>

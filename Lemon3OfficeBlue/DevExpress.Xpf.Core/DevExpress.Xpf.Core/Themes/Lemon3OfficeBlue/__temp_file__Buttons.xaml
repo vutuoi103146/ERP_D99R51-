@@ -1,0 +1,103 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:cs="colorscheme_ignorable_uri" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxcn="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <ResourceDictionary.MergedDictionaries>
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Core/DevExpress.Xpf.Core/Themes/StandardControls/Brushes.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Core/DevExpress.Xpf.Core/Themes/StandardControls/SharedResources.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+    <s:Double x:Key="{dxdst:DropDownButtonThemeKey ResourceKey=ButtonOpacity}">0.35</s:Double>
+    <Visibility x:Key="Visible">Visible</Visibility>
+    <Visibility x:Key="Collapsed">Collapsed</Visibility>
+    <SolidColorBrush x:Key="{dxdst:DropDownButtonThemeKey ResourceKey=Foreground}" Color="#FF000000" cs:Name="SolidColorBrush_0001" />
+    <SolidColorBrush x:Key="{dxdst:DropDownButtonThemeKey ResourceKey=ArrowForeground}" Color="#FF000000" cs:Name="SolidColorBrush_0002" />
+    <SolidColorBrush x:Key="{dxdst:DropDownButtonThemeKey ResourceKey=PressedForeground}" Color="#FF000000" cs:Name="SolidColorBrush_0003" />
+    <SolidColorBrush x:Key="{dxdst:DropDownButtonThemeKey ResourceKey=CheckedForeground}" Color="#FF000000" cs:Name="SolidColorBrush_0007" />
+    <SolidColorBrush x:Key="{dxdst:DropDownButtonThemeKey ResourceKey=ArrowPressedForeground}" Color="#FF000000" cs:Name="SolidColorBrush_0004" />
+    <SolidColorBrush x:Key="{dxdst:DropDownButtonThemeKey ResourceKey=MouseOverForeground}" Color="#FF000000" cs:Name="SolidColorBrush_0005" />
+    <SolidColorBrush x:Key="{dxdst:DropDownButtonThemeKey ResourceKey=ArrowMouseOverForeground}" Color="#FF000000" cs:Name="SolidColorBrush_0006" />
+    <dxcn:RenderTemplate x:Key="{dxdst:DropDownButtonThemeKey ResourceKey=BorderTemplate}">
+        <dxcn:RenderPanel ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Themes\Lemon3OfficeBlue\Buttons.xaml;17;10">
+            <dxcn:RenderBorder Name="Focused" CornerRadius="4" BorderBrush="#BFFFCC00" BorderThickness="1" Margin="-1" Visibility="Collapsed" cs:Name="RenderBorder_0001" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Themes\Lemon3OfficeBlue\Buttons.xaml;18;14" />
+            <dxcn:RenderBorder Name="Outer" Background="{StaticResource Button.DefaultState.Border2}" BorderBrush="{StaticResource Button.DefaultState.Border1}" BorderThickness="1" CornerRadius="3" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Themes\Lemon3OfficeBlue\Buttons.xaml;19;14" />
+            <dxcn:RenderBorder Name="Inner" Margin="2" CornerRadius="1" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Themes\Lemon3OfficeBlue\Buttons.xaml;20;14" />
+            <dxcn:RenderBorder Margin="2" Name="HoverBorder" Visibility="Collapsed" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Themes\Lemon3OfficeBlue\Buttons.xaml;21;14">
+                <dxcn:RenderBorder.Background>
+                    <RadialGradientBrush cs:Name="RadialGradientBrush_0005">
+                        <RadialGradientBrush.RelativeTransform>
+                            <TranslateTransform X="0" Y="0.5" />
+                        </RadialGradientBrush.RelativeTransform>
+                        <GradientStop Color="#00FFFFFF" Offset="1" cs:Name="GradientStop_0001" />
+                        <GradientStop Color="#BFFFFFFF" Offset="0" cs:Name="GradientStop_0002" />
+                    </RadialGradientBrush>
+                </dxcn:RenderBorder.Background>
+            </dxcn:RenderBorder>
+        </dxcn:RenderPanel>
+        <dxcn:RenderTemplate.Triggers>
+            <dxcn:RenderStateGroup Name="FocusStates">
+                <dxcn:RenderStateTrigger Name="Unfocused">
+                    <dxcn:RenderSetter Property="Visibility" TargetName="Focused" Value="{StaticResource Collapsed}" />
+                </dxcn:RenderStateTrigger>
+                <dxcn:RenderStateTrigger Name="Focused">
+                    <dxcn:RenderSetter Property="Visibility" TargetName="Focused" Value="{StaticResource Visible}" />
+                </dxcn:RenderStateTrigger>
+            </dxcn:RenderStateGroup>
+            <dxcn:RenderStateGroup Name="VisualStates">
+                <dxcn:RenderStateTrigger Name="Normal" />
+                <dxcn:RenderStateTrigger Name="MouseOver">
+                    <dxcn:RenderSetter TargetName="Outer" Property="BorderBrush" Value="{StaticResource Button.HoverState.Border1}" />
+                    <dxcn:RenderSetter TargetName="Outer" Property="Background" Value="{StaticResource Button.HoverState.Border2}" />
+                    <dxcn:RenderSetter TargetName="Inner" Property="Background" Value="{StaticResource Button.HoverState.Border3}" />
+                    <dxcn:RenderSetter TargetName="HoverBorder" Property="Visibility" Value="{StaticResource Visible}" />
+                </dxcn:RenderStateTrigger>
+                <dxcn:RenderStateTrigger Name="Pressed">
+                    <dxcn:RenderSetter TargetName="Outer" Property="BorderBrush" Value="{StaticResource Button.PressedState.Border1}" />
+                    <dxcn:RenderSetter TargetName="Outer" Property="Background" Value="{StaticResource Button.PressedState.Border2}" />
+                    <dxcn:RenderSetter TargetName="Inner" Property="Background" Value="{StaticResource Button.PressedState.Border3}" />
+                </dxcn:RenderStateTrigger>
+                <dxcn:RenderStateTrigger Name="Checked">
+                    <dxcn:RenderSetter TargetName="Outer" Property="BorderBrush" Value="{StaticResource Button.CheckedState.Border1}" />
+                    <dxcn:RenderSetter TargetName="Outer" Property="Background" Value="{StaticResource Button.CheckedState.Border2}" />
+                    <dxcn:RenderSetter TargetName="Inner" Property="Background" Value="{StaticResource Button.CheckedState.Border3}" />
+                </dxcn:RenderStateTrigger>
+            </dxcn:RenderStateGroup>
+            <dxcn:RenderStateGroup Name="PlacementStates">
+                <dxcn:RenderStateTrigger Name="Default" />
+                <dxcn:RenderStateTrigger Name="Left">
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Focused" Value="4,0,0,4" />
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Outer" Value="3,0,0,3" />
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Inner" Value="1,0,0,1" />
+                    <dxcn:RenderSetter Property="BorderThickness" TargetName="Outer" Value="1,1,0,1" />
+                    <dxcn:RenderSetter Property="BorderThickness" TargetName="Focused" Value="1,1,0,1" />
+                    <dxcn:RenderSetter Property="Margin" TargetName="Focused" Value="-1,-1,0,-1" />
+                </dxcn:RenderStateTrigger>
+                <dxcn:RenderStateTrigger Name="Right">
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Focused" Value="0,4,4,0" />
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Outer" Value="0,3,3,0" />
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Inner" Value="0,1,1,0" />
+                    <dxcn:RenderSetter Property="BorderThickness" TargetName="Focused" Value="0,1,1,1" />
+                    <dxcn:RenderSetter Property="Margin" TargetName="Focused" Value="0,-1,-1,-1" />
+                </dxcn:RenderStateTrigger>
+                <dxcn:RenderStateTrigger Name="Top">
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Focused" Value="4,4,0,0" />
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Outer" Value="3,3,0,0" />
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Inner" Value="1,1,0,0" />
+                    <dxcn:RenderSetter Property="BorderThickness" TargetName="Outer" Value="1,1,1,0" />
+                    <dxcn:RenderSetter Property="BorderThickness" TargetName="Focused" Value="1,1,1,0" />
+                    <dxcn:RenderSetter Property="Margin" TargetName="Focused" Value="-1,-1,-1,0" />
+                </dxcn:RenderStateTrigger>
+                <dxcn:RenderStateTrigger Name="Bottom">
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Focused" Value="0,0,4,4" />
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Outer" Value="0,0,3,3" />
+                    <dxcn:RenderSetter Property="CornerRadius" TargetName="Inner" Value="0,0,1,1" />
+                    <dxcn:RenderSetter Property="BorderThickness" TargetName="Focused" Value="1,0,1,1" />
+                    <dxcn:RenderSetter Property="Margin" TargetName="Focused" Value="-1,0,-1,-1" />
+                </dxcn:RenderStateTrigger>
+            </dxcn:RenderStateGroup>
+        </dxcn:RenderTemplate.Triggers>
+    </dxcn:RenderTemplate>
+    <dxcore_unique_xmlns:WpfSvgPalette x:Key="{dxdst:BrushesThemeKey ResourceKey=SvgPalette}">
+        <SolidColorBrush x:Key="BlueColor" cs:Name="SolidColorBrush_0008">#FF384FBF</SolidColorBrush>
+        <SolidColorBrush x:Key="GreenColor" cs:Name="SolidColorBrush_0009">#FF27812E</SolidColorBrush>
+        <SolidColorBrush x:Key="BlackColor" cs:Name="SolidColorBrush_0010">#FF000000</SolidColorBrush>
+        <SolidColorBrush x:Key="RedColor" cs:Name="SolidColorBrush_0011">#FFD82F27</SolidColorBrush>
+        <SolidColorBrush x:Key="YellowColor" cs:Name="SolidColorBrush_0012">#FFFB5807</SolidColorBrush>
+    </dxcore_unique_xmlns:WpfSvgPalette>
+</ResourceDictionary>

@@ -1,0 +1,159 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxcn="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors" xmlns:dxei="http://schemas.devexpress.com/winfx/2008/xaml/editors/internal" xmlns:dxet="http://schemas.devexpress.com/winfx/2008/xaml/editors/themekeys" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <sys:Double x:Key="{dxet:ToggleSwitchThemeKey ResourceKey=ToggleSwitchWidth}">48</sys:Double>
+    <sys:Double x:Key="{dxet:ToggleSwitchThemeKey ResourceKey=ToggleSwitchHeight}">22</sys:Double>
+    <sys:Double x:Key="{dxet:ToggleSwitchThemeKey ResourceKey=DisabledStateOpacity}">0.35</sys:Double>
+    <Thickness x:Key="OutsideNearContentMargin">0,0,5,0</Thickness>
+    <Thickness x:Key="InsideNearContentMargin">5,0,0,0</Thickness>
+    <Thickness x:Key="OutsideFarContentMargin">5,0,0,0</Thickness>
+    <Thickness x:Key="InsideFarContentMargin">0,0,5,0</Thickness>
+    
+    <dxcn:RenderTemplate x:Key="{dxet:ToggleSwitchThemeKey ResourceKey=SwitchThumbTemplate}">
+        <dxcn:RenderBorder Name="Toggle" Width="16" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;11;10">
+            <dxcn:RenderBorder.Background>
+                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1" cs:Name="LinearGradientBrush_6465">
+                    <GradientStop Offset="0" Color="#FF94ADCC" cs:Name="GradientStop_0001" />
+                    <GradientStop Offset="1" Color="#FF94ADCC" cs:Name="GradientStop_0002" />
+                </LinearGradientBrush>
+            </dxcn:RenderBorder.Background>
+            <dxcn:RenderBorder Name="Inner" Margin="1" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;18;14">
+                <dxcn:RenderBorder.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1" cs:Name="LinearGradientBrush_6466">
+                        <GradientStop Offset="0" Color="#FFE0ECF9" cs:Name="GradientStop_0003" />
+                        <GradientStop Offset="1" Color="#FFD1E0EF" cs:Name="GradientStop_0004" />
+                    </LinearGradientBrush>
+                </dxcn:RenderBorder.Background>
+            </dxcn:RenderBorder>
+        </dxcn:RenderBorder>
+        <dxcn:RenderTemplate.Triggers>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.IsCheckedProperty}" ValueSource="TemplatedParent" Value="True">
+                <dxcn:RenderSetter TargetName="Toggle" Property="Background">
+                    <dxcn:RenderSetter.Value>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1" cs:Name="LinearGradientBrush_6467">
+                            <GradientStop Offset="0" Color="#FF94ADCC" cs:Name="GradientStop_0005" />
+                            <GradientStop Offset="1" Color="#FF94ADCC" cs:Name="GradientStop_0006" />
+                        </LinearGradientBrush>
+                    </dxcn:RenderSetter.Value>
+                </dxcn:RenderSetter>
+                <dxcn:RenderSetter TargetName="Inner" Property="Background">
+                    <dxcn:RenderSetter.Value>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1" cs:Name="LinearGradientBrush_6468">
+                            <GradientStop Offset="0" Color="#FFFBE392" cs:Name="GradientStop_0007" />
+                            <GradientStop Offset="1" Color="#FFFCDF13" cs:Name="GradientStop_0008" />
+                            <GradientStop Offset="0.5" Color="#FFF4BA18" cs:Name="GradientStop_0009" />
+                        </LinearGradientBrush>
+                    </dxcn:RenderSetter.Value>
+                </dxcn:RenderSetter>
+            </dxcn:RenderTrigger>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.IsCheckedProperty}" ValueSource="TemplatedParent" Value="{x:Null}" />
+            <dxcn:RenderTrigger DependencyProperty="{x:Static ButtonBase.IsPressedProperty}" ValueSource="TemplatedParent" Value="True" />
+            <dxcn:RenderStateGroup Name="VisualStates">
+                <dxcn:RenderStateTrigger Name="Normal" />
+                <dxcn:RenderStateTrigger Name="MouseOver">
+                    <dxcn:RenderSetter TargetName="Toggle" Property="Opacity" Value="0.62" />
+                </dxcn:RenderStateTrigger>
+            </dxcn:RenderStateGroup>
+        </dxcn:RenderTemplate.Triggers>
+    </dxcn:RenderTemplate>
+    <dxcn:RenderTemplate x:Key="{dxet:ToggleSwitchThemeKey ResourceKey=SwitchBorderTemplate}">
+        <dxcn:RenderPanel ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;58;10">
+            <dxcn:RenderBorder Name="Focus" Background="#FFFFCC00" Margin="-1" Opacity="0.75" Visibility="Hidden" cs:Name="RenderBorder_0003" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;59;14" />
+            <dxcn:RenderBorder Name="Border" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;60;14">
+                <dxcn:RenderBorder.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1" cs:Name="LinearGradientBrush_6469">
+                        <GradientStop Offset="0" Color="#FF94ADCC" cs:Name="GradientStop_0010" />
+                        <GradientStop Offset="1" Color="#FF94ADCC" cs:Name="GradientStop_0011" />
+                    </LinearGradientBrush>
+                </dxcn:RenderBorder.Background>
+                <dxcn:RenderBorder Name="Background" Background="#FFFFFFFF" Margin="1" cs:Name="RenderBorder_0001" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;67;18">
+                    <dxcn:RenderBorder Name="Indicator" Background="#BFE0ECF9" Margin="4" cs:Name="RenderBorder_0002" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;68;22" />
+                </dxcn:RenderBorder>
+            </dxcn:RenderBorder>
+        </dxcn:RenderPanel>
+        <dxcn:RenderTemplate.Triggers>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.IsFocusedProperty}" ValueSource="TemplatedParent" Value="True">
+                <dxcn:RenderSetter TargetName="Focus" Property="Visibility" Value="Visible" />
+            </dxcn:RenderTrigger>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.IsCheckedProperty}" ValueSource="TemplatedParent" Value="True">
+                <dxcn:RenderSetter TargetName="Indicator" Property="Background" Value="#7FF4BA18" cs:Name="RenderSetter_0001" />
+            </dxcn:RenderTrigger>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static ButtonBase.IsPressedProperty}" ValueSource="TemplatedParent" Value="True" />
+            <dxcn:RenderTrigger DependencyProperty="{x:Static ButtonBase.IsPressedProperty}" ValueSource="TemplatedParent" Value="True" />
+            <dxcn:RenderStateGroup Name="VisualStates">
+                <dxcn:RenderStateTrigger Name="Normal" />
+                <dxcn:RenderStateTrigger Name="MouseOver" />
+            </dxcn:RenderStateGroup>
+        </dxcn:RenderTemplate.Triggers>
+    </dxcn:RenderTemplate>
+    
+    <dxcn:RenderTemplate x:Key="{dxet:ToggleSwitchThemeKey ResourceKey=CheckedStateContentTemplate}">
+        <dxcn:RenderPanel LayoutProvider="{dxcn:GridPanelLayoutProvider}" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;89;10">
+            <dxcn:RenderTextBlock Name="TextBlock" Foreground="#FF1E395B" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" cs:Name="RenderTextBlock_0001" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;90;14" />
+        </dxcn:RenderPanel>
+        <dxcn:RenderTemplate.Triggers>
+            <dxcn:RenderBinding TargetProperty="Text" ValueSource="DataContext" TargetName="TextBlock" />
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.ContentPlacementProperty}" ValueSource="TemplatedParent" Value="Near">
+                <dxcn:RenderSetter TargetName="TextBlock" Property="HorizontalAlignment" Value="Left" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Margin" Value="{StaticResource OutsideNearContentMargin}" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Foreground" Value="#FF1E395B" cs:Name="RenderSetter_0002" />
+            </dxcn:RenderTrigger>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.ContentPlacementProperty}" ValueSource="TemplatedParent" Value="Far">
+                <dxcn:RenderSetter TargetName="TextBlock" Property="HorizontalAlignment" Value="Right" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Margin" Value="{StaticResource OutsideFarContentMargin}" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Foreground" Value="#FF1E395B" cs:Name="RenderSetter_0003" />
+            </dxcn:RenderTrigger>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.ContentPlacementProperty}" ValueSource="TemplatedParent" Value="Both">
+                <dxcn:RenderSetter TargetName="TextBlock" Property="HorizontalAlignment" Value="Right" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Margin" Value="{StaticResource OutsideFarContentMargin}" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Foreground" Value="#FF1E395B" cs:Name="RenderSetter_0004" />
+            </dxcn:RenderTrigger>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.ContentPlacementProperty}" ValueSource="TemplatedParent" Value="Inside">
+                <dxcn:RenderSetter TargetName="TextBlock" Property="HorizontalAlignment" Value="Left" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Margin" Value="{StaticResource InsideNearContentMargin}" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Foreground" Value="#FF1E395B" cs:Name="RenderSetter_0005" />
+            </dxcn:RenderTrigger>
+            <dxcn:MultiRenderTrigger>
+                <dxcn:MultiRenderTrigger.Conditions>
+                    <dxcn:RenderCondition DependencyProperty="{x:Static dxe:ToggleSwitch.ContentPlacementProperty}" ValueSource="TemplatedParent" Value="Inside" />
+                    <dxcn:RenderCondition DependencyProperty="{x:Static ToggleButton.IsCheckedProperty}" ValueSource="TemplatedParent" Value="{x:Null}" />
+                </dxcn:MultiRenderTrigger.Conditions>
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Margin" Value="{StaticResource InsideFarContentMargin}" />
+            </dxcn:MultiRenderTrigger>
+        </dxcn:RenderTemplate.Triggers>
+    </dxcn:RenderTemplate>
+    
+    <dxcn:RenderTemplate x:Key="{dxet:ToggleSwitchThemeKey ResourceKey=UncheckedStateContentTemplate}">
+        <dxcn:RenderPanel LayoutProvider="{dxcn:GridPanelLayoutProvider}" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;125;10">
+            <dxcn:RenderTextBlock Name="TextBlock" Foreground="#FF1E395B" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" cs:Name="RenderTextBlock_0002" ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\ToggleSwitch.xaml;126;14" />
+        </dxcn:RenderPanel>
+        <dxcn:RenderTemplate.Triggers>
+            <dxcn:RenderBinding TargetProperty="Text" ValueSource="DataContext" TargetName="TextBlock" />
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.ContentPlacementProperty}" ValueSource="TemplatedParent" Value="Near">
+                <dxcn:RenderSetter TargetName="TextBlock" Property="HorizontalAlignment" Value="Left" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Margin" Value="{StaticResource OutsideNearContentMargin}" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Foreground" Value="#FF1E395B" cs:Name="RenderSetter_0006" />
+            </dxcn:RenderTrigger>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.ContentPlacementProperty}" ValueSource="TemplatedParent" Value="Far">
+                <dxcn:RenderSetter TargetName="TextBlock" Property="HorizontalAlignment" Value="Right" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Margin" Value="{StaticResource OutsideFarContentMargin}" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Foreground" Value="#FF1E395B" cs:Name="RenderSetter_0007" />
+            </dxcn:RenderTrigger>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.ContentPlacementProperty}" ValueSource="TemplatedParent" Value="Both">
+                <dxcn:RenderSetter TargetName="TextBlock" Property="HorizontalAlignment" Value="Left" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Margin" Value="{StaticResource OutsideNearContentMargin}" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Foreground" Value="#FF1E395B" cs:Name="RenderSetter_0008" />
+            </dxcn:RenderTrigger>
+            <dxcn:RenderTrigger DependencyProperty="{x:Static dxe:ToggleSwitch.ContentPlacementProperty}" ValueSource="TemplatedParent" Value="Inside">
+                <dxcn:RenderSetter TargetName="TextBlock" Property="HorizontalAlignment" Value="Right" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Margin" Value="{StaticResource InsideFarContentMargin}" />
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Foreground" Value="#FF1E395B" cs:Name="RenderSetter_0009" />
+            </dxcn:RenderTrigger>
+            <dxcn:MultiRenderTrigger>
+                <dxcn:MultiRenderTrigger.Conditions>
+                    <dxcn:RenderCondition DependencyProperty="{x:Static dxe:ToggleSwitch.ContentPlacementProperty}" ValueSource="TemplatedParent" Value="Inside" />
+                    <dxcn:RenderCondition DependencyProperty="{x:Static ToggleButton.IsCheckedProperty}" ValueSource="TemplatedParent" Value="{x:Null}" />
+                </dxcn:MultiRenderTrigger.Conditions>
+                <dxcn:RenderSetter TargetName="TextBlock" Property="Margin" Value="{StaticResource InsideNearContentMargin}" />
+            </dxcn:MultiRenderTrigger>
+        </dxcn:RenderTemplate.Triggers>
+    </dxcn:RenderTemplate>
+</ResourceDictionary>

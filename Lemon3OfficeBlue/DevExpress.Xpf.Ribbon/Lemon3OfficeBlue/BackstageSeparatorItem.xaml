@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon" xmlns:dxrt="http://schemas.devexpress.com/winfx/2008/xaml/ribbon/themekeys" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" mc:Ignorable="cs">
+    <ControlTemplate x:Key="{dxrt:BackstageSeparatorItemThemeKey ResourceKey=BorderTemplate}" TargetType="{x:Type dxr:RibbonCheckedBorderControl}">
+        <Border Background="#FF94ADCC" BorderBrush="#3FFFFFFF" BorderThickness="0,0,0,1" Height="2" SnapsToDevicePixels="True" cs:Name="Border_0002">
+            <Border.OpacityMask>
+                <LinearGradientBrush EndPoint="1,0.5" StartPoint="0,0.5" cs:Name="LinearGradientBrush_0531">
+                    <GradientStop Color="#00FFFFFF" Offset="0" cs:Name="GradientStop_0001" />
+                    <GradientStop Color="#00FFFFFF" Offset="1" cs:Name="GradientStop_0002" />
+                    <GradientStop Color="#FFFFFFFF" Offset="0.5" cs:Name="GradientStop_0003" />
+                </LinearGradientBrush>
+            </Border.OpacityMask>
+        </Border>
+    </ControlTemplate>
+    <Style x:Key="{dxrt:BackstageSeparatorItemThemeKey ResourceKey=BorderStyle}" TargetType="{x:Type dxr:RibbonCheckedBorderControl}">
+        <Setter Property="Margin" Value="0,1,0,1" />
+        <Setter Property="Template" Value="{DynamicResource {dxrt:BackstageSeparatorItemThemeKey ResourceKey=BorderTemplate}}" />
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,19 @@
+﻿<L3:L3Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:L3="clr-namespace:Lemon3.Controls.DevExp"
+        x:Class="Lemon3.Forms.D99F0005"
+        Title="Thông tin hệ thống" Height="185" Width="405" ResizeMode="NoResize" Loaded="L3Window_Loaded">
+    <Grid Name="grid1">
+        <L3:L3TextEdit x:Name="txtCreateUserID" TabIndex="0" HorizontalAlignment="Left" Margin="150,16,0,0" VerticalAlignment="Top" Width="235"/>
+        <L3:L3TextEdit x:Name="txtCreateDate" TabIndex="1" HorizontalAlignment="Left" Margin="150,41,0,0" VerticalAlignment="Top" Width="235"/>
+        <L3:L3TextEdit x:Name="txtLastModifyDate" TabIndex="2" HorizontalAlignment="Left" Margin="150,95,0,0" VerticalAlignment="Top" Width="235"/>
+        <L3:L3TextEdit x:Name="txtLastModifyUserID" TabIndex="3" HorizontalAlignment="Left" Margin="150,68,0,0" VerticalAlignment="Top" Width="235"/>
+        <L3:L3SimpleButton x:Name="btnClose" Content="Đó_ng"  TabIndex="4" Click="btnClose_Click" HorizontalAlignment="Left" Margin="294,122,0,0" VerticalAlignment="Top" Height="27" Width="90"/>
+        <L3:L3Label x:Name="lblCreateUserID" Content="Người tạo" HorizontalAlignment="Left" Margin="4,16,0,0" VerticalAlignment="Top"/>
+        <L3:L3Label x:Name="lblCreateDate" Content="Ngày tạo" HorizontalAlignment="Left" Margin="4,44,0,0" VerticalAlignment="Top"/>
+        <L3:L3Label x:Name="lblLastModifyUserID" Content="Người cập nhật cuối cùng" HorizontalAlignment="Left" Margin="4,70,0,0" VerticalAlignment="Top"/>
+        <L3:L3Label x:Name="lblLastModifyDate" Content="Ngày cập nhật cuối cùng" HorizontalAlignment="Left" Margin="4,94,0,0" VerticalAlignment="Top" />
+
+    </Grid>
+</L3:L3Window>

@@ -1,0 +1,17 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <ResourceDictionary.MergedDictionaries>
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/ControlBoxElements.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/CustomizationWindow.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/VisualizerElements.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/ControlItem.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/DockPane.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/LayoutItemsControl.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/FloatPane.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/LayoutItemsControl.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/TabbedPane.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/DocumentPane.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/AutoHidePanel.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/FixedItem.xaml" />
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Docking/Lemon3OfficeBlue/TabbedLayoutGroupPane.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

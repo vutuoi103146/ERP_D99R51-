@@ -1,0 +1,22 @@
+﻿<L3:L3Window 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:L3="clr-namespace:Lemon3.Controls.DevExp"
+        x:Class="Lemon3.Forms.D99D6665"
+        Title="Chọn đường dẫn báo cáo" Height="133" Width="585" ResizeMode ="NoResize" Closed="Window_Closed" Activated="L3Window_Activated" Loaded="L3Window_Loaded">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/D99D0451;component/Templates/Lemon3Templates.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <L3:L3Label x:Name="lblReportID" Content="Mẫu báo cáo" HorizontalAlignment="Left" Margin="10,26,0,0" VerticalAlignment="Top"/>
+        <L3:L3LookUpEdit x:Name="tdbcReportID" PopupWidth="350" SelectedIndexChanged="tdbcReportID_SelectedIndexChanged" HorizontalAlignment="Left" Margin="90,27,0,0" VerticalAlignment="Top" Width="133" AutoPopulateColumns="False"  PopupContentTemplate="{DynamicResource ReportIDStadard}" ValueMember="ReportID" DisplayMember="ReportID"/>
+        <L3:L3Label x:Name="lblPrefixReport" Content="rpt" HorizontalAlignment="Left" Margin="228,27,0,0" VerticalAlignment="Top" Width="28"/>
+        <L3:L3TextEdit x:Name="txtReportName" HorizontalAlignment="Left" Margin="256,27,0,0" VerticalAlignment="Top" Width="303" IsReadOnly="True"/>
+        <L3:L3SimpleButton Content="_In" x:Name="btnPrint" HorizontalAlignment="Left" Height="27" Margin="386,61,0,0" VerticalAlignment="Top" Width="82" Click="btnPrint_Click"/>
+        <L3:L3SimpleButton Content="Đó_ng" x:Name="btnClose" HorizontalAlignment="Left" Height="27" Margin="475,61,0,0" VerticalAlignment="Top" Width="82" Click="btnClose_Click"/>
+    </Grid>
+</L3:L3Window>

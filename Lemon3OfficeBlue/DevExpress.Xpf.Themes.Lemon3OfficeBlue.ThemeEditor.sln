@@ -1,0 +1,22 @@
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DevExpress.Xpf.Themes.Lemon3OfficeBlue.ThemeEditor", "DevExpress.Xpf.Themes.Lemon3OfficeBlue.ThemeEditor.csproj", "{19D043F0-71DB-4681-8C5A-088B194879D4}"
+EndProject
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+		DebugTest|Any CPU = DebugTest|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {19D043F0-71DB-4681-8C5A-088B194879D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {19D043F0-71DB-4681-8C5A-088B194879D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{19D043F0-71DB-4681-8C5A-088B194879D4}.DebugTest|Any CPU.ActiveCfg = DebugTest|Any CPU
+		{19D043F0-71DB-4681-8C5A-088B194879D4}.DebugTest|Any CPU.Build.0 = DebugTest|Any CPU
+        {19D043F0-71DB-4681-8C5A-088B194879D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {19D043F0-71DB-4681-8C5A-088B194879D4}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(SolutionProperties) = preSolution
+        HideSolutionNode = FALSE
+    EndGlobalSection
+EndGlobal

@@ -1,0 +1,19 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <Style x:Key="CornerBox.Style" TargetType="dx:CornerBox">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="dx:CornerBox">
+                    <Rectangle dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\CornerBox.xaml;7;22">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush EndPoint="1,1" StartPoint="0,0" cs:Name="LinearGradientBrush_0048">
+                                <GradientStop Color="#FFE1EDFA" Offset="0" cs:Name="GradientStop_0001" />
+                                <GradientStop Color="#FFE1EDFA" Offset="1" cs:Name="GradientStop_0002" />
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

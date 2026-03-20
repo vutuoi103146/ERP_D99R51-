@@ -1,0 +1,69 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxet="http://schemas.devexpress.com/winfx/2008/xaml/editors/themekeys" xmlns:dxc="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dxef="http://schemas.devexpress.com/winfx/2008/xaml/editors" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <!--BEGIN WPF-->
+    <ResourceDictionary.MergedDictionaries>
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Core/DevExpress.Xpf.Core/Editors/Themes/Generic/FilterControl.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+    <!--END WPF-->
+    <dxef:GroupTypeConverter x:Key="FilterControlGroupTypeConverter" />
+    <dxef:OperationStringConverter x:Key="FilterControlOperationStringConverter" />
+    <ControlTemplate x:Key="{dxet:FilterControlThemeKey ResourceKey=FilterControlBorderTemplate}" TargetType="{x:Type ContentControl}">
+        <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;10;10">
+            <Border Background="#FF94ADCC" cs:Name="Border_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;11;14" />
+            <Border Background="#FFFFFFFF" cs:Name="Border_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;12;14">
+                <Border.Margin>
+                    <Binding Path="Tag" RelativeSource="{RelativeSource TemplatedParent}">
+                        <Binding.Converter>
+                            <dxcore_unique_xmlns:BoolToObjectConverter>
+                                <dxcore_unique_xmlns:BoolToObjectConverter.TrueValue>
+                                    <Thickness>1</Thickness>
+                                </dxcore_unique_xmlns:BoolToObjectConverter.TrueValue>
+                                <dxcore_unique_xmlns:BoolToObjectConverter.FalseValue>
+                                    <Thickness>0</Thickness>
+                                </dxcore_unique_xmlns:BoolToObjectConverter.FalseValue>
+                            </dxcore_unique_xmlns:BoolToObjectConverter>
+                        </Binding.Converter>
+                    </Binding>
+                </Border.Margin>
+            </Border>
+            <dxcore_unique_xmlns:BackgroundPanel Margin="1" Foreground="#FF1E395B" Background="Transparent" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" cs:Name="BackgroundPanel_0002">
+                <!--BEGIN WPF-->
+                <dxcore_unique_xmlns:BackgroundPanel.ContentTemplateSelector>
+                    <Binding Path="ContentTemplateSelector" RelativeSource="{RelativeSource TemplatedParent}" />
+                </dxcore_unique_xmlns:BackgroundPanel.ContentTemplateSelector>
+                <!--END WPF-->
+            </dxcore_unique_xmlns:BackgroundPanel>
+            <!--<ContentPresenter Margin="1" TextBlock.Foreground="Black"/>-->
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxet:FilterControlThemeKey ResourceKey=FilterControlGroupTypeButtonTemplate}" TargetType="{x:Type ContentControl}">
+        <TextBlock x:Name="TextButton" Text="{Binding Path=NodeType, Converter={StaticResource FilterControlGroupTypeConverter}}" Foreground="#FFFF0000" cs:Name="TextBlock_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;39;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxet:FilterControlThemeKey ResourceKey=FilterControlFirstOperandButtonTemplate}" TargetType="{x:Type ContentControl}">
+        <dxcore_unique_xmlns:XPFContentControl x:Name="FirstOperandButton" Margin="0,2,0,2" VerticalAlignment="Center" Cursor="Hand" Content="{Binding Path=ColumnHeaderCaption}" ContentTemplate="{Binding Path=ColumnHeaderTemplate}" ContentTemplateSelector="{Binding Path=ColumnHeaderTemplateSelector}" Foreground="#FF0000FF" cs:Name="XPFContentControl_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;42;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxet:FilterControlThemeKey ResourceKey=FilterControlClauseOperationButtonTemplate}" TargetType="{x:Type ContentControl}">
+        <TextBlock x:Name="TextButton" VerticalAlignment="Center" Margin="0,2,0,2" Text="{Binding Path=Operation, Converter={StaticResource FilterControlOperationStringConverter}}" Foreground="#FF008000" cs:Name="TextBlock_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;45;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxet:FilterControlThemeKey ResourceKey=OneLocalDateTimeTemplate}">
+        <dxcore_unique_xmlns:XPFContentControl x:Name="LocalDateTimeButton" Margin="0,3,3,3" VerticalAlignment="Center" Cursor="Hand" Content="{Binding Path=LocalDateTimeFunctionLabel}" Foreground="#FF0000FF" cs:Name="XPFContentControl_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;48;10" />
+    </ControlTemplate>
+    <!--BEGIN WPF-->
+    <ControlTemplate x:Key="{dxet:FilterControlThemeKey ResourceKey=FilterControlTemplate}">
+        <dxef:FilterControlBarManager dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;52;10">
+            <dxef:FilterControlBarManager.Resources>
+                <dxef:GroupFilterControlNodeToListConverter x:Key="itemsSourceConverter" />
+            </dxef:FilterControlBarManager.Resources>
+            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;56;14">
+                <ContentControl Tag="{Binding Path=ShowBorder, RelativeSource={RelativeSource TemplatedParent}}" UseLayoutRounding="True" SnapsToDevicePixels="True" Template="{DynamicResource {dxet:FilterControlThemeKey ResourceKey=FilterControlBorderTemplate}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;57;18">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" BorderThickness="0" dxcore_unique_xmlns:FocusHelper2.Focusable="False" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;58;22">
+                        <Grid TextElement.Foreground="#FF000000" cs:Name="Grid_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;59;26">
+                            <ItemsControl Margin="6,2,6,6" ItemsSource="{Binding Path=RootNode, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource itemsSourceConverter}}" ItemTemplate="{DynamicResource {dxet:FilterControlThemeKey ResourceKey=ItemsControlItemTemplate}}" x:Name="PART_ItemsControl" dxcore_unique_xmlns:FocusHelper2.Focusable="False" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;60;30" />
+                            <Canvas x:Name="PART_FocusVisualContainer" Focusable="False" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\FilterControl.xaml;61;30" />
+                        </Grid>
+                    </ScrollViewer>
+                </ContentControl>
+            </Grid>
+        </dxef:FilterControlBarManager>
+    </ControlTemplate>
+    <!--END WPF-->
+</ResourceDictionary>

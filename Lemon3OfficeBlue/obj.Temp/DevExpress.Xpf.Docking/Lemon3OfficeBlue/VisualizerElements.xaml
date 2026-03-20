@@ -1,0 +1,1366 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="http://schemas.devexpress.com/winfx/2008/xaml/docking" xmlns:ve="http://schemas.devexpress.com/winfx/2008/xaml/docking/visualelements" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/docking/themekeys" xmlns:dxp="http://schemas.devexpress.com/winfx/2008/xaml/docking/platform" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxcn="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <SolidColorBrush x:Key="BrushHot" Color="#FFFFCC00" cs:Name="SolidColorBrush_0001" />
+    <SolidColorBrush x:Key="BrushNormal" Color="#FFA7BFD9" cs:Name="SolidColorBrush_0002" />
+    <Color x:Key="ColorHot" cs:Name="Color_0001">#FFFFCC00</Color>
+    <Color x:Key="ColorNormal" cs:Name="Color_0002">#FFA7BFD9</Color>
+    <ControlTemplate x:Key="{dxt:TabHintThemeKey ResourceKey=Tab}" TargetType="dxp:TabHint">
+        <Grid UseLayoutRounding="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;7;10">
+            <dx:DXBorder Background="{StaticResource BrushNormal}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;8;14">
+                <dx:DXBorder Background="{StaticResource BrushHot}" Margin="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;9;18" />
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:TabHintThemeKey ResourceKey=TabHeader}" TargetType="dxp:TabHeaderHint">
+        <Grid UseLayoutRounding="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;14;10">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="TabHeaderStates">
+                    <VisualState x:Name="Left">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border1" Storyboard.TargetProperty="Margin" dxcn:ValueSetter.Thickness="0,0,-3,0" />
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border2" Storyboard.TargetProperty="Margin" dxcn:ValueSetter.Thickness="3,3,0,3" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Top">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border1" Storyboard.TargetProperty="Margin" dxcn:ValueSetter.Thickness="0,0,0,-3" />
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border2" Storyboard.TargetProperty="Margin" dxcn:ValueSetter.Thickness="3,3,3,0" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Right">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border1" Storyboard.TargetProperty="Margin" dxcn:ValueSetter.Thickness="-3,0,0,0" />
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border2" Storyboard.TargetProperty="Margin" dxcn:ValueSetter.Thickness="0,3,3,3" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Bottom">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border1" Storyboard.TargetProperty="Margin" dxcn:ValueSetter.Thickness="0,-3,0,0" />
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border2" Storyboard.TargetProperty="Margin" dxcn:ValueSetter.Thickness="3,0,3,3" />
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <dx:DXBorder x:Name="Border1" Background="{StaticResource BrushNormal}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;43;14">
+                <dx:DXBorder x:Name="Border2" Background="{StaticResource BrushHot}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;44;18" />
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <Style TargetType="dxp:ShadowResizeBackground">
+        <Setter Property="Background" Value="{StaticResource BrushNormal}" />
+        <Setter Property="Opacity" Value="0.7" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="dxp:ShadowResizeBackground">
+                    <dx:DXBorder Background="{TemplateBinding Background}" Opacity="{TemplateBinding Opacity}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;54;22" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="dxp:ShadowResizePointer">
+        <Setter Property="Background" Value="{StaticResource BrushHot}" />
+        <Setter Property="Opacity" Value="0.7" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="dxp:ShadowResizePointer">
+                    <dx:DXBorder Background="{TemplateBinding Background}" Opacity="{TemplateBinding Opacity}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;65;22" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="dxp:AutoHideResizePointer">
+        <Setter Property="Background" Value="{StaticResource BrushNormal}" />
+        <Setter Property="Opacity" Value="0.7" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="dxp:AutoHideResizePointer">
+                    <dx:DXBorder Background="{TemplateBinding Background}" Opacity="{TemplateBinding Opacity}" BorderBrush="{StaticResource BrushHot}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;76;22">
+                        <dx:DXBorder.BorderThickness>
+                            <Binding Path="Dock" RelativeSource="{RelativeSource Mode=TemplatedParent}">
+                                <Binding.Converter>
+                                    <ve:DockTypeToThicknessConverter All="5" Inverted="True" />
+                                </Binding.Converter>
+                            </Binding>
+                        </dx:DXBorder.BorderThickness>
+                    </dx:DXBorder>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="dxp:FloatingResizePointer">
+        <Setter Property="Background" Value="{StaticResource BrushNormal}" />
+        <Setter Property="Opacity" Value="0.7" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="dxp:FloatingResizePointer">
+                    <dx:DXBorder Background="{TemplateBinding Background}" Opacity="{TemplateBinding Opacity}" BorderBrush="{StaticResource BrushHot}" BorderThickness="5" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;95;22" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-bottom" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;104;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Dock">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0003" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Dock">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0004" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="1,1,0,0" Padding="1" cs:Name="Border_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;147;26">
+                            <dx:DXBorder x:Name="Dock" Background="{StaticResource BrushNormal}" Height="9" CornerRadius="1,1,0,0" VerticalAlignment="Bottom" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;148;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-bottomhide" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;159;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Hide">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0005" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Hide">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0006" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="0,0,1,1" Padding="1,0,1,1" cs:Name="Border_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;202;26">
+                            <dx:DXBorder x:Name="Hide" Background="{StaticResource BrushNormal}" CornerRadius="0,0,1,1" VerticalAlignment="Bottom" Height="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;203;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-top" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;214;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Dock">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0007" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Dock">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0008" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="0,0,1,1" Padding="1" cs:Name="Border_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;257;26">
+                            <dx:DXBorder x:Name="Dock" Background="{StaticResource BrushNormal}" Height="9" CornerRadius="0,0,1,1" VerticalAlignment="Top" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;258;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-tophide" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;269;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Hide">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0009" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Hide">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0010" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="1,1,0,0" Padding="1,1,1,0" cs:Name="Border_0004" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;312;26">
+                            <dx:DXBorder x:Name="Hide" Background="{StaticResource BrushNormal}" Height="3" CornerRadius="1,1,0,0" VerticalAlignment="Top" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;313;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-right" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;324;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Dock">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0011" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Dock">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0012" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="1,0,0,1" Padding="1" cs:Name="Border_0005" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;367;26">
+                            <dx:DXBorder x:Name="Dock" Background="{StaticResource BrushNormal}" Width="9" CornerRadius="1,0,0,1" HorizontalAlignment="Right" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;368;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-righthide" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;379;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Hide">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0013" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Hide">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0014" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="0,1,1,0" Padding="0,1,1,1" cs:Name="Border_0006" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;422;26">
+                            <dx:DXBorder x:Name="Hide" Background="{StaticResource BrushNormal}" Width="3" CornerRadius="0,1,1,0" HorizontalAlignment="Right" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;423;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-left" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;434;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Dock">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0015" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Dock">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0016" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="0,1,1,0" Padding="1" cs:Name="Border_0007" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;477;26">
+                            <dx:DXBorder x:Name="Dock" Background="{StaticResource BrushNormal}" Width="9" CornerRadius="0,1,1,0" HorizontalAlignment="Left" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;478;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-lefthide" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" Background="Transparent" SnapsToDevicePixels="True" cs:Name="Grid_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;489;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Hide">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0017" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Hide">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0018" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="1,0,0,1" Padding="1,1,0,1" cs:Name="Border_0008" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;532;26">
+                            <dx:DXBorder x:Name="Hide" Background="{StaticResource BrushNormal}" Width="3" CornerRadius="1,0,0,1" HorizontalAlignment="Left" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;533;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-left-2" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;544;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0019" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0020" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="1" cs:Name="Border_0009" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;587;26">
+                            <dx:DXBorder x:Name="Border" Background="{StaticResource BrushNormal}" CornerRadius="1" Margin="1" Width="9" HorizontalAlignment="Left" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;588;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-right-2" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" Background="Transparent" SnapsToDevicePixels="True" cs:Name="Grid_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;599;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0021" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0022" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="1" cs:Name="Border_0010" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;642;26">
+                            <dx:DXBorder x:Name="Border" Background="{StaticResource BrushNormal}" CornerRadius="1" Margin="1" Width="9" HorizontalAlignment="Right" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;643;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-bottom-2" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" Background="Transparent" SnapsToDevicePixels="True" cs:Name="Grid_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;654;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0023" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0024" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" CornerRadius="1" cs:Name="Border_0011" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;697;26">
+                            <dx:DXBorder x:Name="Border" Background="{StaticResource BrushNormal}" CornerRadius="1" Margin="1" Height="9" VerticalAlignment="Bottom" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;698;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-top-2" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" Background="Transparent" SnapsToDevicePixels="True" cs:Name="Grid_0004" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;709;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0025" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0026" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" Padding="1" CornerRadius="1" cs:Name="Border_0012" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;752;26">
+                            <dx:DXBorder x:Name="Border" Background="{StaticResource BrushNormal}" CornerRadius="1" Height="9" VerticalAlignment="Top" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;753;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-left-3" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;764;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0027" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.BorderBrush)" Storyboard.TargetName="Separator">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0028" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0029" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" Padding="1" CornerRadius="1" cs:Name="Border_0058" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;814;26">
+                            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;815;30">
+                                <dx:DXBorder x:Name="Border" Background="{StaticResource BrushNormal}" Width="13" CornerRadius="1" HorizontalAlignment="Left" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;816;34" />
+                                <dx:DXBorder x:Name="Separator" BorderBrush="#FFFFFFFF" BorderThickness="0,0,1,0" Width="4" HorizontalAlignment="Left" cs:Name="Border_0059" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;817;34" />
+                            </Grid>
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-right-3" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" Background="Transparent" SnapsToDevicePixels="True" cs:Name="Grid_1002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;829;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0030" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.BorderBrush)" Storyboard.TargetName="Separator">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0031" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0032" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" Padding="1" CornerRadius="1" cs:Name="Border_0060" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;879;26">
+                            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;880;30">
+                                <dx:DXBorder x:Name="Border" Background="{StaticResource BrushNormal}" Width="13" CornerRadius="1" HorizontalAlignment="Right" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;881;34" />
+                                <dx:DXBorder x:Name="Separator" BorderBrush="#FFFFFFFF" BorderThickness="1,0,0,0" Width="4" HorizontalAlignment="Right" cs:Name="Border_0061" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;882;34" />
+                            </Grid>
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-bottom-3" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" Background="Transparent" SnapsToDevicePixels="True" cs:Name="Grid_1003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;894;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0033" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.BorderBrush)" Storyboard.TargetName="Separator">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0034" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0035" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" Padding="1" CornerRadius="1" cs:Name="Border_0062" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;944;26">
+                            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;945;30">
+                                <dx:DXBorder x:Name="Border" Background="{StaticResource BrushNormal}" Height="13" CornerRadius="1" VerticalAlignment="Bottom" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;946;34" />
+                                <dx:DXBorder x:Name="Separator" BorderBrush="#FFFFFFFF" BorderThickness="0,1,0,0" Height="4" VerticalAlignment="Bottom" cs:Name="Border_0063" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;947;34" />
+                            </Grid>
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-top-3" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid x:Name="Root" Background="Transparent" SnapsToDevicePixels="True" cs:Name="Grid_1004" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;959;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Visibility" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0036" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.BorderBrush)" Storyboard.TargetName="Separator">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0037" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0038" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="Background" Background="#FFFFFFFF" Padding="1" CornerRadius="1" cs:Name="Border_0064" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1009;26">
+                            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1010;30">
+                                <dx:DXBorder x:Name="Border" Background="{StaticResource BrushNormal}" Height="13" CornerRadius="1" VerticalAlignment="Top" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1011;34" />
+                                <dx:DXBorder x:Name="Separator" BorderBrush="#FFFFFFFF" BorderThickness="0,0,0,1" Height="4" VerticalAlignment="Top" cs:Name="Border_0065" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1012;34" />
+                            </Grid>
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="button-center" BasedOn="{x:Null}" TargetType="ve:DockHintButton">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ve:DockHintButton">
+                    <Grid Background="Transparent" cs:Name="Grid_0005" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1024;22">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Visibility)" Storyboard.TargetName="BorderRoot" dxcn:ValueSetter.Visibility="Collapsed" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border1">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="{StaticResource ColorHot}" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="AvailableStates">
+                                <VisualState x:Name="Available" />
+                                <VisualState x:Name="Unavailable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="BorderRoot">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0039" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border1">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF7C8EAA" cs:Name="SolidColorBrush_0040" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.Background)" Storyboard.TargetName="Border2">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <SolidColorBrush Color="#FF99A5BA" cs:Name="SolidColorBrush_0041" />
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <dx:DXBorder x:Name="BorderRoot" Background="#FFFFFFFF" Padding="1" CornerRadius="1" cs:Name="Border_0013" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1074;26">
+                            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1075;30">
+                                <dx:DXBorder x:Name="Border1" Background="{StaticResource BrushNormal}" CornerRadius="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1076;34" />
+                                <dx:DXBorder x:Name="Border2" Background="#FFFFFFFF" Width="16" Height="4" VerticalAlignment="Bottom" HorizontalAlignment="Right" cs:Name="Border_0066" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1077;34" />
+                            </Grid>
+                        </dx:DXBorder>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Thickness x:Key="{dxt:DockVisualizerThemeKey ResourceKey=RenameHintMargin}">-7 -3</Thickness>
+    <ControlTemplate x:Key="{dxt:DockVisualizerThemeKey ResourceKey=RenameHint}" TargetType="dxp:RenameHint">
+        <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1087;10">
+            <dx:DXBorder Background="#26000000" CornerRadius="2" Margin="2,2,0,0" cs:Name="Border_0014" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1088;14" />
+            <dx:DXBorder Background="#3F000000" CornerRadius="2" Margin="1" cs:Name="Border_0015" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1089;14">
+                <dx:DXBorder Background="#FFFFFFFF" Margin="1" CornerRadius="1" Padding="2,0" cs:Name="Border_0016" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1090;18">
+                    <TextBox x:Name="PART_Text" BorderThickness="0" Padding="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1091;22" />
+                </dx:DXBorder>
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:DockVisualizerThemeKey ResourceKey=Selection}" TargetType="dxp:SelectionHint">
+        <Rectangle x:Name="PART_Selection" Stretch="Fill" Fill="#FF1D4ABD" RadiusX="3" RadiusY="3" IsHitTestVisible="False" Opacity="0.15" cs:Name="Rectangle_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1097;10" />
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:DockVisualizerThemeKey ResourceKey=DockZone}">
+        <Grid Margin="1" Opacity="0.5" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1100;10">
+            <dx:DXBorder Background="{StaticResource BrushNormal}" Padding="3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1101;14">
+                <dx:DXBorder Background="{StaticResource BrushHot}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1102;18" />
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:DockVisualizerThemeKey ResourceKey=Left}">
+        <Grid Width="34" Height="34" HorizontalAlignment="Left" VerticalAlignment="Center" dxp:DockHintElement.DockType="Left" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1107;10">
+            <Grid.Effect>
+                <DropShadowEffect x:Name="Shadow" Direction="270" ShadowDepth="1" BlurRadius="3" Opacity="0.35" />
+            </Grid.Effect>
+            <dx:DXBorder Background="#FF515D7A" CornerRadius="2" cs:Name="Border_0067" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1111;14">
+                <Grid Margin="3,7,3,3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1112;18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ve:DockHintButton x:Name="PART_Dock" Style="{StaticResource button-left}" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1117;22" />
+                    <ve:DockHintButton x:Name="PART_Hide" Style="{StaticResource button-lefthide}" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1118;22" />
+                </Grid>
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:DockVisualizerThemeKey ResourceKey=Right}">
+        <Grid Width="34" Height="34" HorizontalAlignment="Right" VerticalAlignment="Center" dxp:DockHintElement.DockType="Right" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1124;10">
+            <Grid.Effect>
+                <DropShadowEffect x:Name="Shadow" Direction="270" ShadowDepth="1" BlurRadius="3" Opacity="0.35" />
+            </Grid.Effect>
+            <dx:DXBorder Background="#FF515D7A" CornerRadius="2" cs:Name="Border_0068" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1128;14">
+                <Grid Margin="3,7,3,3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1129;18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ve:DockHintButton x:Name="PART_Hide" Style="{StaticResource button-righthide}" Grid.Column="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1134;22" />
+                    <ve:DockHintButton x:Name="PART_Dock" Style="{StaticResource button-right}" Grid.Column="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1135;22" />
+                </Grid>
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:DockVisualizerThemeKey ResourceKey=Top}">
+        <Grid Width="34" Height="34" HorizontalAlignment="Center" VerticalAlignment="Top" dxp:DockHintElement.DockType="Top" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1141;10">
+            <Grid.Effect>
+                <DropShadowEffect x:Name="Shadow" Direction="270" ShadowDepth="1" BlurRadius="3" Opacity="0.35" />
+            </Grid.Effect>
+            <dx:DXBorder Background="#FF515D7A" CornerRadius="2" cs:Name="Border_0069" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1145;14">
+                <Grid Margin="3,7,3,3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1146;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <ve:DockHintButton x:Name="PART_Hide" Style="{StaticResource button-tophide}" Grid.Row="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1151;22" />
+                    <ve:DockHintButton x:Name="PART_Dock" Style="{StaticResource button-top}" Grid.Row="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1152;22" />
+                </Grid>
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:DockVisualizerThemeKey ResourceKey=Bottom}">
+        <Grid Width="34" Height="34" HorizontalAlignment="Center" VerticalAlignment="Bottom" dxp:DockHintElement.DockType="Bottom" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1158;10">
+            <Grid.Effect>
+                <DropShadowEffect x:Name="Shadow" Direction="270" ShadowDepth="1" BlurRadius="3" Opacity="0.35" />
+            </Grid.Effect>
+            <dx:DXBorder Background="#FF515D7A" CornerRadius="2" cs:Name="Border_0070" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1162;14">
+                <Grid Margin="3,7,3,3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1163;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ve:DockHintButton x:Name="PART_Dock" Style="{StaticResource button-bottom}" Grid.Row="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1168;22" />
+                    <ve:DockHintButton x:Name="PART_Hide" Style="{StaticResource button-bottomhide}" Grid.Row="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1169;22" />
+                </Grid>
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:DockVisualizerThemeKey ResourceKey=Center}">
+        <Grid x:Name="center_button" HorizontalAlignment="Center" VerticalAlignment="Center" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1175;10">
+            <Grid.Effect>
+                <DropShadowEffect x:Name="Shadow" Direction="270" ShadowDepth="1" BlurRadius="3" Opacity="0.35" />
+            </Grid.Effect>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="34" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="34" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            
+            <Ellipse Fill="#FF515D7A" StrokeThickness="0" Margin="-22" Grid.Column="1" Grid.Row="1" cs:Name="Ellipse_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1190;14" />
+            
+            <dx:DXBorder x:Name="gridTop" Background="#FF515D7A" CornerRadius="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="1" Grid.Row="0" cs:Name="Border_0071" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1192;14">
+                <Grid Margin="3,3,3,0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1193;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ve:DockHintButton x:Name="PART_Top" Width="28" Height="28" Margin="0,0,0,3" Style="{StaticResource button-top-3}" Grid.Row="0" dxp:DockHintElement.DockType="Top" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1198;22" />
+                    <ve:DockHintButton x:Name="PART_TabTop" Width="28" Height="28" Style="{StaticResource button-top-2}" Grid.Row="1" dxp:DockHintElement.DockType="Top" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1199;22" />
+                </Grid>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="gridBottom" Background="#FF515D7A" CornerRadius="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="1" Grid.Row="2" cs:Name="Border_0072" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1202;14">
+                <Grid Margin="3,0,3,3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1203;18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ve:DockHintButton x:Name="PART_TabBottom" Width="28" Height="28" Style="{StaticResource button-bottom-2}" Grid.Row="0" dxp:DockHintElement.DockType="Bottom" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1208;22" />
+                    <ve:DockHintButton x:Name="PART_Bottom" Width="28" Height="28" Margin="0,3,0,0" Style="{StaticResource button-bottom-3}" Grid.Row="1" dxp:DockHintElement.DockType="Bottom" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1209;22" />
+                </Grid>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="gridLeft" Background="#FF515D7A" CornerRadius="2" HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Column="0" Grid.Row="1" cs:Name="Border_0073" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1212;14">
+                <Grid Margin="3,3,0,3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1213;18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ve:DockHintButton x:Name="PART_Left" Width="28" Height="28" Margin="0,0,3,0" Style="{StaticResource button-left-3}" Grid.Column="0" dxp:DockHintElement.DockType="Left" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1218;22" />
+                    <ve:DockHintButton x:Name="PART_TabLeft" Width="28" Height="28" Style="{StaticResource button-left-2}" Grid.Column="1" dxp:DockHintElement.DockType="Left" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1219;22" />
+                </Grid>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="gridRight" Background="#FF515D7A" CornerRadius="2" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2" Grid.Row="1" cs:Name="Border_0074" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1222;14">
+                <Grid Margin="0,3,3,3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1223;18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ve:DockHintButton x:Name="PART_TabRight" Width="28" Height="28" Style="{StaticResource button-right-2}" Grid.Column="0" dxp:DockHintElement.DockType="Right" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1228;22" />
+                    <ve:DockHintButton x:Name="PART_Right" Width="28" Height="28" Margin="3,0,0,0" Style="{StaticResource button-right-3}" Grid.Column="1" dxp:DockHintElement.DockType="Right" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1229;22" />
+                </Grid>
+            </dx:DXBorder>
+            <ve:DockHintButton x:Name="PART_Fill" Width="28" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource button-center}" Grid.Column="1" Grid.Row="1" dxp:DockHintElement.DockType="Fill" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1232;14" />
+        </Grid>
+    </ControlTemplate>
+    
+    <Style x:Key="{dxdst:DefaultStyleThemeKey FullName=DevExpress.Xpf.Docking.VisualElements.DocumentSelectorContainer}" TargetType="{x:Type ve:DocumentSelectorContainer}">
+        <Style.Setters>
+            <Setter Property="Foreground" Value="#FF515D7A" cs:Name="Setter_0001" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ve:DocumentSelectorContainer}">
+                        <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1242;26">
+                            <Grid x:Name="Shadow" Margin="2,2,-3,-3" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1243;30">
+                                <dx:DXBorder Background="#FF000000" CornerRadius="8" Opacity="0.01" cs:Name="Border_0045" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1244;34" />
+                                <dx:DXBorder Background="#FF000000" CornerRadius="7" Margin="1" Opacity="0.02" cs:Name="Border_0046" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1245;34" />
+                                <dx:DXBorder Background="#FF000000" CornerRadius="6" Margin="2" Opacity="0.03" cs:Name="Border_0047" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1246;34" />
+                            </Grid>
+                            <dx:DXBorder x:Name="Window" Background="#FF94ADCC" Margin="1" CornerRadius="5" cs:Name="Border_0048" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1248;30">
+                                <dx:DXBorder Background="#FFFFFFFF" Margin="1" CornerRadius="4" cs:Name="Border_0049" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1249;34">
+                                    <Grid Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1250;38">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <dx:DXBorder x:Name="Header" CornerRadius="3,3,0,0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1256;42">
+                                            <dx:DXBorder.Background>
+                                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0433">
+                                                    <GradientStop Color="#FFD8E4F2" Offset="0" cs:Name="GradientStop_0001" />
+                                                    <GradientStop Color="#FFD1E0EF" Offset="1" cs:Name="GradientStop_0002" />
+                                                </LinearGradientBrush>
+                                            </dx:DXBorder.Background>
+                                            <StackPanel Margin="12,8" VerticalAlignment="Center" HorizontalAlignment="Left" Orientation="Horizontal" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1263;46">
+                                                <Image Margin="0,0,6,0" Stretch="None" VerticalAlignment="Top" HorizontalAlignment="Left" Source="{Binding Path=(local:DockLayoutManager.LayoutItem).CaptionImage}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1264;50" />
+                                                <StackPanel dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1265;50">
+                                                    <ContentControl Content="{Binding Path=(local:DockLayoutManager.LayoutItem).Caption}" ContentTemplate="{Binding Path=(local:DockLayoutManager.LayoutItem).CaptionTemplate}" ContentTemplateSelector="{Binding Path=(local:DockLayoutManager.LayoutItem).CaptionTemplateSelector}" VerticalAlignment="Bottom" HorizontalAlignment="Left" FontWeight="Bold" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1266;54" />
+                                                    <TextBlock TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Top" Text="{Binding Path=(local:DockLayoutManager.LayoutItem).Description}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1267;54" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </dx:DXBorder>
+                                        <dx:DXBorder x:Name="Content" Background="#FFECF3FC" Grid.Row="1" cs:Name="Border_0050" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1271;42">
+                                            <ContentPresenter x:Name="PART_ContainerContent" Content="{Binding}" Margin="12" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1272;46" />
+                                        </dx:DXBorder>
+                                        <dx:DXBorder x:Name="Footer" Background="#FFCFDDEE" CornerRadius="0,0,3,3" MinHeight="24" Grid.Row="2" cs:Name="Border_0051" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1274;42">
+                                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,0,0" Content="{Binding Path=(local:DockLayoutManager.LayoutItem).FooterDescription}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1275;46" />
+                                        </dx:DXBorder>
+                                    </Grid>
+                                </dx:DXBorder>
+                            </dx:DXBorder>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style.Setters>
+    </Style>
+    <ControlTemplate x:Key="{dxt:DocumentSelectorElementsThemeKey ResourceKey=ListBoxItem}" TargetType="{x:Type ListBoxItem}">
+        <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1287;10">
+            <Grid x:Name="HoverState" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1288;14">
+                <dx:DXBorder CornerRadius="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1289;18">
+                    <dx:DXBorder.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0434">
+                            <GradientStop Color="#FFECC757" Offset="0" cs:Name="GradientStop_0003" />
+                            <GradientStop Color="#FFF1D449" Offset="1" cs:Name="GradientStop_0004" />
+                        </LinearGradientBrush>
+                    </dx:DXBorder.Background>
+                    <dx:DXBorder Margin="1" CornerRadius="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1296;22">
+                        <dx:DXBorder.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0435">
+                                <GradientStop Color="#FFFCF7E4" Offset="0" cs:Name="GradientStop_0005" />
+                                <GradientStop Color="#FFFCF8E7" Offset="1" cs:Name="GradientStop_0006" />
+                            </LinearGradientBrush>
+                        </dx:DXBorder.Background>
+                        <dx:DXBorder Margin="1" CornerRadius="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1303;26">
+                            <dx:DXBorder.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0436">
+                                    <GradientStop Color="#FFF8EBB2" Offset="0" cs:Name="GradientStop_0007" />
+                                    <GradientStop Color="#FFFCF7E4" Offset="1" cs:Name="GradientStop_0008" />
+                                    <GradientStop Color="#FFFFE575" Offset="0.5" cs:Name="GradientStop_0009" />
+                                </LinearGradientBrush>
+                            </dx:DXBorder.Background>
+                        </dx:DXBorder>
+                    </dx:DXBorder>
+                </dx:DXBorder>
+            </Grid>
+            <Grid x:Name="SelectedState" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1315;14">
+                <dx:DXBorder CornerRadius="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1316;18">
+                    <dx:DXBorder.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0437">
+                            <GradientStop Color="#FFC28E35" Offset="0" cs:Name="GradientStop_0010" />
+                            <GradientStop Color="#FFC2A44D" Offset="1" cs:Name="GradientStop_0011" />
+                        </LinearGradientBrush>
+                    </dx:DXBorder.Background>
+                    <dx:DXBorder Margin="1" CornerRadius="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1323;22">
+                        <dx:DXBorder.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0438">
+                                <GradientStop Color="#FFFFE575" Offset="0" cs:Name="GradientStop_0012" />
+                                <GradientStop Color="#FFF8EBB2" Offset="1" cs:Name="GradientStop_0013" />
+                                <GradientStop Color="#FFFFD86C" Offset="0.5" cs:Name="GradientStop_0014" />
+                            </LinearGradientBrush>
+                        </dx:DXBorder.Background>
+                    </dx:DXBorder>
+                </dx:DXBorder>
+            </Grid>
+            <dx:DXBorder Padding="{TemplateBinding Padding}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1334;14">
+                <ve:TemplatedCaptionControl x:Name="caption" LayoutItem="{Binding}" Margin="3,2" />
+            </dx:DXBorder>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Opacity" TargetName="SelectedState" Value="1" />
+                <Setter Property="Foreground" TargetName="caption" Value="#FF515D7A" cs:Name="Setter_0002" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Opacity" TargetName="HoverState" Value="1" />
+                <Setter Property="Foreground" TargetName="caption" Value="#FF515D7A" cs:Name="Setter_0003" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <DataTemplate x:Key="{dxt:DockPaneElementsThemeKey ResourceKey=ContentPreview}">
+        <Grid Margin="0,0,-2,0" VerticalAlignment="Top" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1350;10">
+            <dx:DXBorder x:Name="Shadow" Background="#FF000000" Margin="2,2,0,0" Opacity="0.15" cs:Name="Border_0052" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1351;14" />
+            <dx:DXBorder Background="#FFFFFFFF" BorderBrush="#BF80838F" BorderThickness="1" Margin="0,0,2,2" Padding="12" cs:Name="Border_0054" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1352;14">
+                <ContentPresenter Content="{TemplateBinding Content}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1353;18" />
+            </dx:DXBorder>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="{dxt:DocumentElementsThemeKey ResourceKey=ContentPreview}">
+        <Grid Margin="0,0,-2,0" VerticalAlignment="Top" SnapsToDevicePixels="True" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1358;10">
+            <dx:DXBorder x:Name="Shadow" Background="#FF000000" Margin="2,2,0,0" Opacity="0.15" cs:Name="Border_0055" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1359;14" />
+            <dx:DXBorder Background="#FFFFFFFF" BorderBrush="#BF80838F" BorderThickness="1" Margin="0,0,2,2" Padding="1" cs:Name="Border_0057" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1360;14">
+                <ContentPresenter Content="{TemplateBinding Content}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\VisualizerElements.xaml;1361;18" />
+            </dx:DXBorder>
+        </Grid>
+    </DataTemplate>
+    
+</ResourceDictionary>

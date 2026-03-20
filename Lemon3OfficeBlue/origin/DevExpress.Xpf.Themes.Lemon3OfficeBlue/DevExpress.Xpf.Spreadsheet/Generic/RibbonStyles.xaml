@@ -1,0 +1,237 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon" xmlns:dxsps="http://schemas.devexpress.com/winfx/2008/xaml/spreadsheet" xmlns:themes="http://schemas.devexpress.com/winfx/2008/xaml/spreadsheet/themekeys" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys">
+
+	<Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonControl}" TargetType="{x:Type dxr:RibbonControl}">
+        <Setter Property="ShowApplicationButton" Value="False" />
+    </Style>
+
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonCategory_Default}" TargetType="{x:Type dxr:RibbonDefaultPageCategory}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageCategoryDefault}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonCategory_ChartTools}" TargetType="{x:Type dxr:RibbonPageCategory}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageCategoryChartTools}" />
+		<Setter Property="IsVisible" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.ChartToolsCommandGroup.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonCategory_PictureTools}" TargetType="{x:Type dxr:RibbonPageCategory}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageCategoryPictureTools}" />
+		<Setter Property="IsVisible" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.PictureToolsCommandGroup.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonCategory_DrawingTools}" TargetType="{x:Type dxr:RibbonPageCategory}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageCategoryDrawingTools}" />
+		<Setter Property="IsVisible" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.DrawingToolsCommandGroup.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonCategory_TableTools}" TargetType="{x:Type dxr:RibbonPageCategory}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageCategoryTableTools}" />
+		<Setter Property="IsVisible" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.TableToolsCommandGroup.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonCategory_PivotTableTools}" TargetType="{x:Type dxr:RibbonPageCategory}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageCategoryPivotTableTools}" />
+		<Setter Property="IsVisible" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.PivotTableToolsCommandGroup.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_File}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageFile}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_Home}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageHome}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_Insert}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageInsert}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_PageLayout}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PagePageLayout}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_Formulas}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageFormulas}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_Data}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageData}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_Review}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageReview}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_View}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageView}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_ChartToolsDesign}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageChartsDesign}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_ChartToolsLayout}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageChartsLayout}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_ChartToolsFormat}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageFormat}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_PictureToolsFormat}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageFormat}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_DrawingToolsFormat}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PageFormat}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_TableToolsDesign}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_TableToolsDesignPage}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_PivotTableToolsAnalyze}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableAnalyze}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonPage_PivotTableToolsDesign}" TargetType="{x:Type dxr:RibbonPage}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableDesign}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_File_Common}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupCommon}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_File_Info}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupInfo}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Home_Clipboard}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupClipboard}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Home_Font}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupFont}" />
+		<Setter Property="CaptionButtonCommand" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.CellsFont}" />
+		<Setter Property="ShowCaptionButton" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.CellsFont.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Home_Alignment}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupAlignment}" />
+		<Setter Property="CaptionButtonCommand" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.CellsAlignment}" />
+		<Setter Property="ShowCaptionButton" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.CellsAlignment.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Home_Number}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupNumber}" />
+		<Setter Property="CaptionButtonCommand" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.CellsNumber}" />
+		<Setter Property="ShowCaptionButton" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.CellsNumber.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Home_Styles}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupStyles}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Home_Cells}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupCells}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Home_Editing}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupEditing}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Insert_Tables}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupTables}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Insert_Illustrations}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupIllustrations}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Insert_Charts}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupCharts}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Insert_Links}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupLinks}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Insert_Symbols}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupSymbols}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PageLayout_PageSetup}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupPageSetup}" />
+		<Setter Property="CaptionButtonCommand" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.PageLayoutPage}" />
+		<Setter Property="ShowCaptionButton" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.PageLayoutPage.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PageLayout_Show}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupShow}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PageLayout_Print}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupPrint}" />
+		<Setter Property="CaptionButtonCommand" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.PageLayoutSheet}" />
+		<Setter Property="ShowCaptionButton" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.PageLayoutSheet.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PageLayout_Arrange}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupArrange}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Formulas_FunctionLibrary}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupFunctionLibrary}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Formulas_DefinedNames}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupFormulaDefinedNames}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Formulas_FormulaAuditing}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupFormulaAuditing}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Formulas_Calculation}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupFormulaCalculation}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Data_SortFilter}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupSortAndFilter}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Data_DataTools}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupDataTools}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Data_Outline}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupOutline}" />
+		<Setter Property="CaptionButtonCommand" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.DataOutlineSetting}" />
+		<Setter Property="ShowCaptionButton" Value="{Binding RelativeSource={RelativeSource Self}, Path=(dxsps:SpreadsheetControl.Spreadsheet).CommandProvider.DataOutlineSetting.IsVisible}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Review_Comments}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupComments}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_Review_Changes}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupChanges}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_View_Show}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupShow}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_View_Zoom}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupZoom}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_View_Window}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupWindow}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_ChartToolsDesign_Data}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupChartsDesignData}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_ChartToolsDesign_ChartsLayouts}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupChartsDesignLayouts}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_ChartToolsLayout_Labels}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupChartsLayoutLabels}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_ChartToolsLayout_Axes}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupChartsLayoutAxes}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_ChartToolsLayout_Analysis}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupChartsLayoutAnalysis}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_ChartToolsFormat_Arrange}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupArrange}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PictureToolsFormat_Arrange}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupArrange}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_DrawingToolsFormat_Arrange}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupArrange}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_TableToolsDesign_Tools}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupTableTools}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_TableToolsDesign_TableStyleOptions}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_GroupTableStyleOptions}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PivotTableToolsAnalyze_PivotTable}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableAnalyzePivotTable}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PivotTableToolsAnalyze_ActiveField}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableAnalyzeActiveField}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PivotTableToolsAnalyze_Group}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableAnalyzeGroup}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PivotTableToolsAnalyze_Data}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableAnalyzeData}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PivotTableToolsAnalyze_Actions}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableAnalyzeActions}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PivotTableToolsAnalyze_Calculations}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableAnalyzeCalculations}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PivotTableToolsAnalyze_Show}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableAnalyzeShow}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PivotTableToolsDesign_Layout}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableDesignLayout}" />
+	</Style> 
+    <Style x:Key="{themes:BarItemStyleKey ResourceKey=RibbonGroup_PivotTableToolsDesign_PivotTableStyleOptions}" TargetType="{x:Type dxr:RibbonPageGroup}">
+        <Setter Property="Caption" Value="{dxsps:SpreadsheetLocalizedString Caption_PivotTableDesignPivotTableStyleOptions}" />
+	</Style> 
+</ResourceDictionary>

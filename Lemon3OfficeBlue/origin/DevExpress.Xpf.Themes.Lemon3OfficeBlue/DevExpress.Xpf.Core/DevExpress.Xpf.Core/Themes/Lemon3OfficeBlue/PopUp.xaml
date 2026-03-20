@@ -1,0 +1,62 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxcn="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" mc:Ignorable="cs">
+    <Visibility x:Key="Visibility.Collapsed">Collapsed</Visibility>
+    <Thickness x:Key="ZeroMargin">0</Thickness>
+    <CornerRadius x:Key="ZeroCornerRadius">0</CornerRadius>
+    <ControlTemplate x:Key="{dxt:PopupBaseThemeKey ResourceKey=BorderTemplate}" TargetType="{x:Type dx:PopupBorderControl}">
+        <Grid Name="Root" ClipToBounds="False">
+            <Border x:Name="Shadow" Background="#FF000000" Margin="2,2,0,0" Opacity="0.10" cs:Name="Border_0001" />
+            <Border x:Name="Border" Background="#FFCFDDEE" BorderBrush="#FF94ADCC" BorderThickness="1" Margin="0,0,3,3" Width="{TemplateBinding ContentWidth}" Height="{TemplateBinding ContentHeight}" MinWidth="{TemplateBinding ContentMinWidth}" MaxWidth="{TemplateBinding ContentMaxWidth}" MinHeight="{TemplateBinding ContentMinHeight}" MaxHeight="{TemplateBinding ContentMaxHeight}" cs:Name="Border_0003">
+                <dx:BackgroundPanel>
+                    <ContentControl Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" dxcn:ContentControlHelper.ContentIsNotLogical="True" Focusable="False" IsTabStop="False" />
+                </dx:BackgroundPanel>
+            </Border>
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="AppType">
+                    <VisualState x:Name="Standalone" />
+                    <VisualState x:Name="BrowserHosted">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Shadow" Storyboard.TargetProperty="Visibility">
+                                <DiscreteObjectKeyFrame KeyTime="00:00:00" Value="{StaticResource Visibility.Collapsed}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border" Storyboard.TargetProperty="Margin">
+                                <DiscreteObjectKeyFrame KeyTime="00:00:00" Value="{StaticResource ZeroMargin}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border" Storyboard.TargetProperty="CornerRadius">
+                                <DiscreteObjectKeyFrame KeyTime="00:00:00" Value="{StaticResource ZeroCornerRadius}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Root" Storyboard.TargetProperty="Margin">
+                                <DiscreteObjectKeyFrame KeyTime="00:00:00" Value="{StaticResource ZeroMargin}" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsLeft" Value="False"></Condition>
+                    <Condition Property="DropOpposite" Value="True"></Condition>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Shadow" Property="Margin" Value="2,0,0,2" />
+                <Setter TargetName="Border" Property="Margin" Value="0,3,3,0" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsLeft" Value="True"></Condition>
+                    <Condition Property="DropOpposite" Value="True"></Condition>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Shadow" Property="Margin" Value="0,0,2,2" />
+                <Setter TargetName="Border" Property="Margin" Value="3,3,0,0" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsLeft" Value="True"></Condition>
+                    <Condition Property="DropOpposite" Value="False"></Condition>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Shadow" Property="Margin" Value="0,2,2,0" />
+                <Setter TargetName="Border" Property="Margin" Value="3,0,0,3" />
+            </MultiTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+</ResourceDictionary>

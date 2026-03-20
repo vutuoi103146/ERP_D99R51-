@@ -1,0 +1,18 @@
+﻿<L3:L3Window x:Class="Lemon3.Forms.D99F2220"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
+        xmlns:L3="clr-namespace:Lemon3.Controls.DevExp"
+        Title="PivotGrid" Height="680" Width="1024" ResizeMode="NoResize"
+        Loaded="L3Window_Loaded">
+    <Grid>
+        <L3:L3PivotGridControl x:Name="tdbpg" DataProcessingEngine="LegacyOptimized">
+            <dxb:BarManager.DXContextMenu >
+                <dxb:PopupMenu Name="PopupMenu1">
+                    <dxb:BarButtonItem Name="mnsExportToExcel" Content="Xuất Excel" ItemClick="mnsExportToExcel_ItemClick"/>
+                </dxb:PopupMenu>
+            </dxb:BarManager.DXContextMenu>
+        </L3:L3PivotGridControl>
+
+    </Grid>
+</L3:L3Window>

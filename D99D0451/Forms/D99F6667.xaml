@@ -1,0 +1,84 @@
+﻿<L3:L3Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:L3="clr-namespace:Lemon3.Controls.DevExp"
+        xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+        xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid" x:Class="Lemon3.Forms.D99F6667"
+        Title="F12" Height="680" Width="1024" ResizeMode="NoResize"
+        Loaded="L3Window_Loaded"
+        PreviewKeyDown="L3Window_PreviewKeyDown"
+        Closed="L3Window_Closed">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/D99D0451;component/Styles/Lemon3Style.xaml" />
+                <ResourceDictionary Source="/D99D0451;component/Templates/Lemon3Templates.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid x:Name="mainGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+
+        <L3:L3GridControl x:Name="tdbg" AutoGenerateColumns="AddNew" EnableSmartColumnsGeneration="True" Margin="10,0,10,0"
+            dx:DXSerializer.SerializationID="tdbg"
+            dx:DXSerializer.StoreLayoutMode="All" 
+            dxg:GridSerializationOptions.AddNewColumns="False" 
+            dxg:GridSerializationOptions.RemoveOldColumns="False"
+            PreviewKeyDown="tdbg_PreviewKeyDown"
+            PreviewMouseDown="tdbg_PreviewMouseDown">
+            <L3:L3GridControl.ContextMenu>
+                <ContextMenu x:Name="ContextMenu1">
+                    <MenuItem x:Name="mnsFixedLeft" Header="Cố định cột bên trái" Click="mnsFixedLeft_Click" />
+                    <MenuItem x:Name="mnsFixedRight" Header="Cố định cột bên phải" Click="mnsFixedRight_Click" />
+                    <MenuItem x:Name="mnsFixedNone" Header="Bỏ cố định cột hai bên" Click="mnsFixedNone_Click" />
+                </ContextMenu>
+            </L3:L3GridControl.ContextMenu>
+            <dxg:GridControl.View>
+                <dxg:TableView x:Name="tdbgView" AllowPerPixelScrolling="True" ShowTotalSummary="False" ShowGroupPanel="False" AllowEditing="False"
+                               AllowBandMoving="True"
+                               AllowColumnMoving="True"
+                               AllowChangeBandParent="True"
+                               AllowChangeColumnParent="True" 
+                               AllowBandResizing="True"
+                               
+                               HiddenColumnChooser="tdbgView_HiddenColumnChooser" 
+                               ShownColumnChooser="tdbgView_ShownColumnChooser"
+                               PreviewMouseDown="tdbgView_PreviewMouseDown"
+                               />
+            </dxg:GridControl.View>
+        </L3:L3GridControl>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto" />
+            </Grid.ColumnDefinitions>
+
+            <L3:L3SimpleButton x:Name="btnBandColumnHide" Content="Danh sách cột, nhóm ẩn" HorizontalAlignment="Left"  VerticalAlignment="Center" Margin="10,0,0,0" Width="180" Height="27" Click="btnBandColumnHide_Click" ToolTip="F1: danh sách cột, nhóm ẩn"/>
+            <L3:L3SimpleButton x:Name="btnNewBand" Content="Thêm nhóm mới" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" Width="150" Height="27" Click="btnNewBand_Click" ToolTip="F2: thêm nhóm mới"  />
+            <L3:L3SimpleButton x:Name="btnRenameBandColumn" Content="Đổi tên nhóm, cột"  Grid.Column="2"  HorizontalAlignment="Left"   VerticalAlignment="Center"  Margin="5,0,0,0" Width="160" Height="27" Click="btnRenameBandColumn_Click" ToolTip="F3: đổi tên nhóm, cột"/>
+            <L3:L3Button x:Name="btnOverlay" Content="Phủ cột lên nhóm"  Grid.Column="3"  HorizontalAlignment="Left"  VerticalAlignment="Center"  Margin="5,0,0,0" Width="130" Height="27" Click="btnOverlay_Click" ToolTip="F4: phủ cột lên nhóm" Visibility="Hidden"/>
+
+            <L3:L3SimpleButton x:Name="btnRestore" Content="Khôi phục"  Grid.Column="5"  HorizontalAlignment="Right" Margin="0,0,0,0" Grid.Row="1" VerticalAlignment="Center" Width="130" Height="27" Click="btnRestore_Click"/>
+            <L3:L3SimpleButton x:Name="btnSave" Content="Lưu"  Grid.Column="6"  HorizontalAlignment="Right" Margin="5,0,10,0" Grid.Row="1" VerticalAlignment="Center" Width="95" Height="27" Click="btnSave_Click"/>
+        </Grid>
+
+        <!--<L3:L3Label x:Name="lblNote" Content="F1: danh sách cột, nhóm ẩn           F2: thêm nhóm mới           F3: đổi tên nhóm, cột           F4: phủ cột lên nhóm" HorizontalAlignment="Left" Grid.Row="1" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="Red"/>-->
+        <!--<L3:L3SimpleButton x:Name="btnBandColumnHide" Content="Danh sách cột, nhóm ẩn" HorizontalAlignment="Left" Margin="10,0,0,0" Grid.Row="1" VerticalAlignment="Center" Width="180" Height="27" Click="btnBandColumnHide_Click" ToolTip="F1: danh sách cột, nhóm ẩn"/>
+        <L3:L3SimpleButton x:Name="btnNewBand" Content="Thêm nhóm mới" HorizontalAlignment="Left" Margin="195,0,0,0" Grid.Row="1" VerticalAlignment="Center" Width="150" Height="27" Click="btnNewBand_Click" ToolTip="F2: thêm nhóm mới" />
+        <L3:L3SimpleButton x:Name="btnRenameBandColumn" Content="Đổi tên nhóm, cột" HorizontalAlignment="Left" Margin="350,0,0,0" Grid.Row="1" VerticalAlignment="Center" Width="160" Height="27" Click="btnRenameBandColumn_Click" ToolTip="F3: đổi tên nhóm, cột"/>
+        <L3:L3Button x:Name="btnOverlay" Content="Phủ cột lên nhóm" HorizontalAlignment="Left" Margin="420,0,0,0" Grid.Row="1" VerticalAlignment="Center" Width="130" Height="27" Click="btnOverlay_Click" ToolTip="F4: phủ cột lên nhóm" Visibility="Hidden"/>
+
+        <L3:L3SimpleButton x:Name="btnRestore" Content="Khôi phục" HorizontalAlignment="Right" Margin="0,0,110,0" Grid.Row="1" VerticalAlignment="Center" Width="130" Height="27" Click="btnRestore_Click"/>
+        <L3:L3SimpleButton x:Name="btnSave" Content="Lưu" HorizontalAlignment="Right" Margin="0,0,10,0" Grid.Row="1" VerticalAlignment="Center" Width="95" Height="27" Click="btnSave_Click"/>-->
+
+    </Grid>
+</L3:L3Window>

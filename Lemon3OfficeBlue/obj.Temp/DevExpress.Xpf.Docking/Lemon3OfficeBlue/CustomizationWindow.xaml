@@ -1,0 +1,80 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:ve="http://schemas.devexpress.com/winfx/2008/xaml/docking/visualelements" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/docking/themekeys" xmlns:dxcn="http://schemas.devexpress.com/winfx/2008/xaml/core/internal" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <LinearGradientBrush x:Key="{dxt:DocumentSelectorElementsThemeKey ResourceKey=CutBrushVertical}" EndPoint="1,0.5" StartPoint="0,0.5" cs:Name="LinearGradientBrush_6440">
+        <GradientStop Color="#FFFFFFFF" Offset="1" cs:Name="GradientStop_0005" />
+        <GradientStop Color="#F0FFFFFF" Offset="0.5" cs:Name="GradientStop_0006" />
+        <GradientStop Color="#00FFFFFF" Offset="0" cs:Name="GradientStop_0007" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="{dxt:DocumentSelectorElementsThemeKey ResourceKey=CutBrushHorizontal}" EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_6441">
+        <GradientStop Color="#FFFFFFFF" Offset="1" cs:Name="GradientStop_0008" />
+        <GradientStop Color="#F0FFFFFF" Offset="0.5" cs:Name="GradientStop_0009" />
+        <GradientStop Color="#00FFFFFF" Offset="0" cs:Name="GradientStop_0010" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="{dxt:BrushElementsThemeKey ResourceKey=HiddenItem}" EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0426">
+        <GradientStop Color="#FFEFF5FB" Offset="0" cs:Name="GradientStop_0001" />
+        <GradientStop Color="#FFD2D6DF" Offset="1" cs:Name="GradientStop_0002" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="{dxt:BrushElementsThemeKey ResourceKey=HiddenItemCaption}" EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0427">
+        <GradientStop Color="#FFE4E5EC" Offset="0" cs:Name="GradientStop_0003" />
+        <GradientStop Color="#FFD6D9E2" Offset="1" cs:Name="GradientStop_0004" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="{dxt:BrushElementsThemeKey ResourceKey=HiddenItemBorder}" Color="#FF515D7A" cs:Name="SolidColorBrush_0001" />
+    <ControlTemplate x:Key="{dxt:OtherResourcesThemeKey ResourceKey=HiddenItemTemplate}">
+        <Grid Height="Auto" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;22;10">
+            <dx:DXBorder x:Name="Item" CornerRadius="2" Opacity="0.5" Background="{DynamicResource {dxt:BrushElementsThemeKey ResourceKey=HiddenItemBorder}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;23;14">
+                <dx:DXBorder Margin="1" CornerRadius="1" Background="{DynamicResource {dxt:BrushElementsThemeKey ResourceKey=HiddenItem}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;24;18" />
+            </dx:DXBorder>
+            <dx:DXBorder dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;26;14">
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;27;18">
+                    <Image x:Name="PART_Image" Height="16" Width="16" Margin="8,6,0,6" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;28;22" />
+                    <TextBlock Text="{Binding Path=CustomizationCaption}" Margin="8,6" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;29;22" />
+                </StackPanel>
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:DockElementsThemeKey ResourceKey=DragCursor}" TargetType="ve:DragCursorControl">
+        <ControlTemplate.Resources>
+            <ControlTemplate TargetType="ContentControl" x:Key="ItemTemplate">
+                <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;37;18">
+                    <Grid x:Name="Item" VerticalAlignment="Top" Opacity="0.75" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;38;22">
+                        <dx:DXBorder Background="#FF000000" Margin="2,2,0,0" CornerRadius="3" Opacity="0.15" cs:Name="Border_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;39;26" />
+                        <dx:DXBorder Background="{DynamicResource {dxt:BrushElementsThemeKey ResourceKey=HiddenItemBorder}}" Margin="0,0,2,2" CornerRadius="2" Height="28" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;40;26">
+                            <dx:DXBorder Background="{DynamicResource {dxt:BrushElementsThemeKey ResourceKey=HiddenItem}}" Margin="1" CornerRadius="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;41;30" />
+                        </dx:DXBorder>
+                    </Grid>
+                    <dx:DXBorder x:Name="CaptionContainer" MinHeight="28" Margin="0,0,2,2" VerticalAlignment="Top" HorizontalAlignment="Center" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;44;22">
+                        <ContentPresenter Margin="8,2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;45;26" />
+                    </dx:DXBorder>
+                </Grid>
+            </ControlTemplate>
+            <ControlTemplate TargetType="ContentControl" x:Key="PanelTemplate">
+                <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;50;18">
+                    <Grid x:Name="Panel" Opacity="0.75" Margin="0,8,2,2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;51;22">
+                        <dx:DXBorder Background="#FF000000" Margin="2,2,0,0" CornerRadius="3" Opacity="0.15" cs:Name="Border_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;52;26" />
+                        <dx:DXBorder Background="{DynamicResource {dxt:BrushElementsThemeKey ResourceKey=HiddenItemBorder}}" Margin="0,0,2,2" CornerRadius="2" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;53;26">
+                            <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;54;30">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="16" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <dx:DXBorder Background="{DynamicResource {dxt:BrushElementsThemeKey ResourceKey=HiddenItemCaption}}" Margin="1" CornerRadius="1,1,0,0" Grid.Row="0" Opacity="0.75" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;59;34" />
+                                <dx:DXBorder Background="{DynamicResource {dxt:BrushElementsThemeKey ResourceKey=HiddenItem}}" Margin="1,0,1,1" CornerRadius="0,0,1,1" Grid.Row="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;60;34" />
+                            </Grid>
+                        </dx:DXBorder>
+                    </Grid>
+                    <dx:DXBorder x:Name="CaptionContainer" MinHeight="28" Margin="0,0,2,2" VerticalAlignment="Center" HorizontalAlignment="Center" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;64;22">
+                        <ContentPresenter Margin="8,6" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;65;26" />
+                    </dx:DXBorder>
+                </Grid>
+            </ControlTemplate>
+        </ControlTemplate.Resources>
+        <ContentControl Template="{StaticResource PanelTemplate}" x:Name="content" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Docking\Lemon3OfficeBlue\CustomizationWindow.xaml;70;10">
+            <ve:TemplatedCaptionControl x:Name="PART_CaptionControl" LayoutItem="{Binding}" Foreground="#FF1E395B" cs:Name="CaptionControl_0001" />
+        </ContentControl>
+        <ControlTemplate.Triggers>
+            <Trigger Property="CursorType" Value="Item">
+                <Setter Property="Template" TargetName="content" Value="{StaticResource ItemTemplate}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    
+</ResourceDictionary>

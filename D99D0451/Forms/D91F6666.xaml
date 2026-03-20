@@ -1,0 +1,45 @@
+﻿<L3:L3Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         xmlns:L3="clr-namespace:Lemon3.Controls.DevExp"
+        xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors" x:Class="Lemon3.Forms.D91F6666"
+        Title="Chọn Layout - D91F6666"  Width="1250" ResizeMode="NoResize" Height="780" Loaded="Window_Loaded" Closing="L3Window_Closing">
+    <L3:L3Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/D99D0451;component/Templates/Lemon3Templates.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </L3:L3Window.Resources>
+    <Grid x:Name="gridmain" Margin="0,5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30" />
+            <RowDefinition Height="680" x:Name="row2" />
+            <RowDefinition Height="34" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="80"/>
+            <ColumnDefinition Width="500"/>
+            <ColumnDefinition Width="120"/>
+            <ColumnDefinition Width="550" x:Name="col4"/>
+        </Grid.ColumnDefinitions>
+        <L3:L3Label x:Name="lblReportID" Content="Layout"   VerticalAlignment="Top"/>
+        <L3:L3LookUpEdit x:Name="tdbcLayout" PopupWidth="500" EditValueChanged="tdbcLayout_EditValueChanged" VerticalAlignment="Top" Width="489" AutoPopulateColumns="False"  PopupContentTemplate="{DynamicResource LayoutIDStadard}" ValueMember="LayoutID" DisplayMember="LayoutName" Grid.Column="1"/>
+        <dxe:CheckEdit Name="chkPreview" EditValueChanged="chkPreview_EditValueChanged" Content="Preview layout" Grid.Column="2" VerticalAlignment="Top" />
+      
+        <Frame Name="frmContent"  Grid.Row="1" Grid.ColumnSpan="4" >
+            
+        </Frame>
+
+        <Grid Grid.Row="2" Grid.ColumnSpan="4" Margin="10,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="82" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="82" />
+            </Grid.ColumnDefinitions>
+            <L3:L3SimpleButton Content="Chọn" Grid.Column="1" x:Name="btnChon" Click="btnChon_Click" Height="23"  VerticalAlignment="Top"  />
+            <L3:L3SimpleButton Content="Đó_ng" Grid.Column="3" x:Name="btnClose" Click="btnClose_Click" Height="23"  VerticalAlignment="Top" />
+        </Grid>    
+    </Grid>
+</L3:L3Window>

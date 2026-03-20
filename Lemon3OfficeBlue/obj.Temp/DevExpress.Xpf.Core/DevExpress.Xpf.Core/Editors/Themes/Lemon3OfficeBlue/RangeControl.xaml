@@ -1,0 +1,440 @@
+<ResourceDictionary mc:Ignorable="cs" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dxer="http://schemas.devexpress.com/winfx/2008/xaml/editors" xmlns:dxt="http://schemas.devexpress.com/winfx/2008/xaml/editors/themekeys" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:cs="colorscheme_ignorable_uri" xmlns:dxdst="http://schemas.devexpress.com/winfx/2008/xaml/core/themekeys" xmlns:dxcore_unique_xmlns="http://schemas.devexpress.com/winfx/2008/xaml/core" xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core">
+    <ResourceDictionary.MergedDictionaries>
+        <dxdst:ResourceDictionaryEx Source="/DevExpress.Xpf.Themes.Lemon3OfficeBlue.v17.1;component/DevExpress.Xpf.Core/DevExpress.Xpf.Core/Editors/Themes/Generic/RangeControl.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+    <SolidColorBrush x:Key="{dxt:CalendarClientThemeKey ResourceKey=CalendarClientForegroundBrush}" Color="#FFFFFFFF" cs:Name="SolidColorBrush_0001" />
+    <Thickness x:Key="{dxt:RangeControlThemeKey ResourceKey=LeftLabelMargin}" Left="1" Top="1" Right="5" Bottom="1" />
+    <Thickness x:Key="{dxt:RangeControlThemeKey ResourceKey=RightLabelMargin}" Left="5" Top="1" Right="1" Bottom="1" />
+    
+    <DataTemplate x:Key="{dxt:CalendarClientThemeKey ResourceKey=CalendarSelectionMarkerTemplate}">
+        <Ellipse Width="20" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Fill="{DynamicResource {dxt:CalendarClientThemeKey ResourceKey=CalendarClientForegroundBrush}}" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;10;10" />
+    </DataTemplate>
+    
+    <DataTemplate x:Key="{dxt:RangeControlThemeKey ResourceKey=LabelTemplate}">
+        <dx:DXBorder Background="#FF94ADCC" MinWidth="80" MinHeight="22" VerticalAlignment="Top" cs:Name="Border_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;14;10">
+            <TextBlock Foreground="#FFFFFFFF" Margin="2" Text="{Binding}" VerticalAlignment="Center" HorizontalAlignment="Center" cs:Name="TextBlock_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;15;14" />
+        </dx:DXBorder>
+    </DataTemplate>
+    
+    <ControlTemplate x:Key="{dxt:RangeControlThemeKey ResourceKey=LeftNavigationButtonTemplate}" TargetType="{x:Type Button}">
+        <Grid x:Name="Root" Width="24" Height="24" Margin="12,0,0,0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;20;10">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Disabled">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity" Duration="0" To="0" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Normal">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity" Duration="0" To="0.75" />
+                            <DoubleAnimation Storyboard.TargetName="NormalState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                            <ColorAnimation Storyboard.TargetName="GlyphBackward" Storyboard.TargetProperty="(Path.Fill).(SolidColorBrush.Color)" Duration="0" To="#FF515D7A" cs:Name="ColorAnimation_0001" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="MouseOver">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="HoverState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                            <DoubleAnimation Storyboard.TargetName="Shadow" Storyboard.TargetProperty="Opacity" Duration="0" To="0" />
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="Shadow" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;48;14">
+                <Grid.OpacityMask>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0810">
+                        <GradientStop Color="#59000000" Offset="0" cs:Name="GradientStop_0001" />
+                        <GradientStop Color="#FF000000" Offset="1" cs:Name="GradientStop_0002" />
+                    </LinearGradientBrush>
+                </Grid.OpacityMask>
+                <dx:DXBorder Background="#0C000000" Margin="-2" CornerRadius="48" cs:Name="Border_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;55;18" />
+                <dx:DXBorder Background="#07000000" Margin="-1" CornerRadius="48" cs:Name="Border_0003" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;56;18" />
+            </Grid>
+            <dx:DXBorder x:Name="NormalState" Background="#FF94ADCC" CornerRadius="64" cs:Name="Border_0004" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;58;14">
+                <dx:DXBorder CornerRadius="64" Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;59;18">
+                    <dx:DXBorder.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0811">
+                            <GradientStop Color="#FFE1EDFA" Offset="0" cs:Name="GradientStop_0003" />
+                            <GradientStop Color="#FFD8E4F2" Offset="1" cs:Name="GradientStop_0004" />
+                        </LinearGradientBrush>
+                    </dx:DXBorder.Background>
+                </dx:DXBorder>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="HoverState" CornerRadius="24" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;68;14">
+                <dx:DXBorder.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0812">
+                        <GradientStop Color="#BFD7A820" Offset="0" cs:Name="GradientStop_0005" />
+                        <GradientStop Color="#BFB89407" Offset="1" cs:Name="GradientStop_0006" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.Background>
+                <dx:DXBorder CornerRadius="64" Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;75;18">
+                    <dx:DXBorder.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0813">
+                            <GradientStop Color="#FFFFFAE6" Offset="0" cs:Name="GradientStop_0007" />
+                            <GradientStop Color="#FFFFFFED" Offset="1" cs:Name="GradientStop_0008" />
+                        </LinearGradientBrush>
+                    </dx:DXBorder.Background>
+                    <dx:DXBorder CornerRadius="64" Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;82;22">
+                        <dx:DXBorder.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0814">
+                                <GradientStop Color="#FFFFEEA8" Offset="0" cs:Name="GradientStop_0009" />
+                                <GradientStop Color="#FFFFFCE0" Offset="1" cs:Name="GradientStop_0010" />
+                                <GradientStop Color="#FFFFE277" Offset="0.5" cs:Name="GradientStop_0011" />
+                            </LinearGradientBrush>
+                        </dx:DXBorder.Background>
+                    </dx:DXBorder>
+                </dx:DXBorder>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="PressedState" CornerRadius="64" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;93;14">
+                <dx:DXBorder.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0815">
+                        <GradientStop Color="#FFC28F36" Offset="0" cs:Name="GradientStop_0012" />
+                        <GradientStop Color="#FFC2A34C" Offset="1" cs:Name="GradientStop_0013" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.Background>
+                <dx:DXBorder CornerRadius="64" Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;100;18">
+                    <dx:DXBorder.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0816">
+                            <GradientStop Color="#FFFFE575" Offset="0" cs:Name="GradientStop_0014" />
+                            <GradientStop Color="#FFFFF37F" Offset="1" cs:Name="GradientStop_0015" />
+                            <GradientStop Color="#FFFFD86C" Offset="0.5" cs:Name="GradientStop_0016" />
+                        </LinearGradientBrush>
+                    </dx:DXBorder.Background>
+                </dx:DXBorder>
+            </dx:DXBorder>
+            <Path x:Name="GlyphBackward" Stretch="Fill" Fill="#FF515D7A" Data="F1 M 204,6.99994L 204,14.9999L 200,10.9999L 204,6.99994 Z" Width="4" Height="8" Margin="0,0,2,0" HorizontalAlignment="Center" VerticalAlignment="Center" cs:Name="Path_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;110;14" />
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:RangeControlThemeKey ResourceKey=RightNavigationButtonTemplate}" TargetType="{x:Type Button}">
+        <Grid x:Name="Root" Width="24" Height="24" Margin="0,0,12,0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;114;10">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Disabled">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity" Duration="0" To="0" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Normal">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="Opacity" Duration="0" To="0.75" />
+                            <DoubleAnimation Storyboard.TargetName="NormalState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                            <ColorAnimation Storyboard.TargetName="GlyphForward" Storyboard.TargetProperty="(Path.Fill).(SolidColorBrush.Color)" Duration="0" To="#FF515D7A" cs:Name="ColorAnimation_0002" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="MouseOver">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="HoverState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                            <DoubleAnimation Storyboard.TargetName="Shadow" Storyboard.TargetProperty="Opacity" Duration="0" To="0" />
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="Shadow" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;142;14">
+                <Grid.OpacityMask>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0817">
+                        <GradientStop Color="#59000000" Offset="0" cs:Name="GradientStop_0017" />
+                        <GradientStop Color="#FF000000" Offset="1" cs:Name="GradientStop_0018" />
+                    </LinearGradientBrush>
+                </Grid.OpacityMask>
+                <dx:DXBorder Background="#0C000000" Margin="-2" CornerRadius="48" cs:Name="Border_0005" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;149;18" />
+                <dx:DXBorder Background="#07000000" Margin="-1" CornerRadius="48" cs:Name="Border_0006" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;150;18" />
+            </Grid>
+            <dx:DXBorder x:Name="NormalState" Background="#FF94ADCC" CornerRadius="64" cs:Name="Border_0007" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;152;14">
+                <dx:DXBorder CornerRadius="64" Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;153;18">
+                    <dx:DXBorder.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0818">
+                            <GradientStop Color="#FFE1EDFA" Offset="0" cs:Name="GradientStop_0019" />
+                            <GradientStop Color="#FFD8E4F2" Offset="1" cs:Name="GradientStop_0020" />
+                        </LinearGradientBrush>
+                    </dx:DXBorder.Background>
+                </dx:DXBorder>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="HoverState" CornerRadius="24" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;162;14">
+                <dx:DXBorder.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0819">
+                        <GradientStop Color="#BFD7A820" Offset="0" cs:Name="GradientStop_0021" />
+                        <GradientStop Color="#BFB89407" Offset="1" cs:Name="GradientStop_0022" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.Background>
+                <dx:DXBorder CornerRadius="64" Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;169;18">
+                    <dx:DXBorder.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0820">
+                            <GradientStop Color="#FFFFFAE6" Offset="0" cs:Name="GradientStop_0023" />
+                            <GradientStop Color="#FFFFFFED" Offset="1" cs:Name="GradientStop_0024" />
+                        </LinearGradientBrush>
+                    </dx:DXBorder.Background>
+                    <dx:DXBorder CornerRadius="64" Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;176;22">
+                        <dx:DXBorder.Background>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0821">
+                                <GradientStop Color="#FFFFEEA8" Offset="0" cs:Name="GradientStop_0025" />
+                                <GradientStop Color="#FFFFFCE0" Offset="1" cs:Name="GradientStop_0026" />
+                                <GradientStop Color="#FFFFE277" Offset="0.5" cs:Name="GradientStop_0027" />
+                            </LinearGradientBrush>
+                        </dx:DXBorder.Background>
+                    </dx:DXBorder>
+                </dx:DXBorder>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="PressedState" CornerRadius="64" Opacity="0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;187;14">
+                <dx:DXBorder.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0822">
+                        <GradientStop Color="#FFC28F36" Offset="0" cs:Name="GradientStop_0028" />
+                        <GradientStop Color="#FFC2A34C" Offset="1" cs:Name="GradientStop_0029" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.Background>
+                <dx:DXBorder CornerRadius="64" Margin="1" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;194;18">
+                    <dx:DXBorder.Background>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0823">
+                            <GradientStop Color="#FFFFE575" Offset="0" cs:Name="GradientStop_0030" />
+                            <GradientStop Color="#FFFFF37F" Offset="1" cs:Name="GradientStop_0031" />
+                            <GradientStop Color="#FFFFD86C" Offset="0.5" cs:Name="GradientStop_0032" />
+                        </LinearGradientBrush>
+                    </dx:DXBorder.Background>
+                </dx:DXBorder>
+            </dx:DXBorder>
+            <Path x:Name="GlyphForward" Stretch="Fill" Fill="#FF515D7A" Data="F1 M 206,7.00006L 206,15.0001L 210,11.0001L 206,7.00006 Z" Width="4" Height="8" Margin="2,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" cs:Name="Path_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;204;14" />
+        </Grid>
+    </ControlTemplate>
+    
+    <ControlTemplate x:Key="{dxt:CalendarClientThemeKey ResourceKey=CalendarGroupItemTemplate}" TargetType="{x:Type dxer:CalendarGroupItem}">
+        <dx:DXBorder Background="#FF94ADCC" cs:Name="Border_0008" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;209;10">
+            <TextBlock Text="{TemplateBinding Text}" TextAlignment="Center" VerticalAlignment="Center" Margin="20,0" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;210;14" />
+        </dx:DXBorder>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:CalendarClientThemeKey ResourceKey=CalendarItemTemplate}" TargetType="{x:Type dxer:CalendarItem}">
+        <dx:DXBorder x:Name="Border" Background="#FF94ADCC" BorderThickness="0" cs:Name="Border_0009" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;214;10">
+            <TextBlock x:Name="text" Text="{TemplateBinding Text}" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,10" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;215;14" />
+        </dx:DXBorder>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Border" Property="Background" Value="#FFFFA500" cs:Name="Setter_0001" />
+                <Setter TargetName="text" Property="Foreground" Value="#EF000000" cs:Name="Setter_0018" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    
+    <ControlTemplate x:Key="{dxt:RangeControlThemeKey ResourceKey=BorderTemplate}" TargetType="{x:Type ContentControl}">
+        <dx:DXBorder Background="#FFFFFFFF" BorderBrush="#FF94ADCC" BorderThickness="1" cs:Name="Border_0011" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;226;10">
+            <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;227;14" />
+        </dx:DXBorder>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:RangeControlThemeKey ResourceKey=RangeBarRootBorderTemplate}" TargetType="{x:Type ContentControl}">
+        <dx:DXBorder Background="#BF000000" BorderBrush="#FF94ADCC" BorderThickness="0,1,0,0" cs:Name="Border_0013" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;231;10">
+            <ContentPresenter dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;232;14" />
+        </dx:DXBorder>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:RangeControlThemeKey ResourceKey=RangeBarLeftResizeThumbTemplate}">
+        <Grid Width="9" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;236;10">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="NormalState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="MouseOver">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="HoverState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <dx:DXBorder Background="#FF000000" Margin="1,1,-1,-1" CornerRadius="1" Opacity="0.05" cs:Name="Border_0014" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;256;14" />
+            <dx:DXBorder x:Name="NormalState" BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Opacity="0" cs:Name="Border_0015" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;257;14">
+                <dx:DXBorder.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0824">
+                        <GradientStop Color="#FFE1EDFA" Offset="0" cs:Name="GradientStop_0033" />
+                        <GradientStop Color="#FFD1E0EF" Offset="1" cs:Name="GradientStop_0034" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.Background>
+                <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;264;18">
+                    <dx:DXBorder BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Width="3" Margin="1,2,1,2" cs:Name="Border_0016" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;265;22" />
+                    <dx:DXBorder BorderBrush="#3FFFFFFF" BorderThickness="1,1,0,0" cs:Name="Border_0017" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;266;22" />
+                </Grid>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="HoverState" BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Opacity="0" cs:Name="Border_0018" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;269;14">
+                <dx:DXBorder.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0825">
+                        <GradientStop Color="#FFF0F4FA" Offset="0" cs:Name="GradientStop_0035" />
+                        <GradientStop Color="#FFD1E0EF" Offset="1" cs:Name="GradientStop_0036" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.Background>
+                <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;276;18">
+                    <dx:DXBorder BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Width="3" Margin="1,2,1,2" cs:Name="Border_0019" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;277;22" />
+                    <dx:DXBorder BorderBrush="#3FFFFFFF" BorderThickness="1,1,0,0" cs:Name="Border_0020" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;278;22" />
+                </Grid>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="PressedState" BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Opacity="0" cs:Name="Border_0021" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;281;14">
+                <dx:DXBorder.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0826">
+                        <GradientStop Color="#FFCFDDEE" Offset="0" cs:Name="GradientStop_0037" />
+                        <GradientStop Color="#FFCFDDEE" Offset="1" cs:Name="GradientStop_0038" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.Background>
+                <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;288;18">
+                    <dx:DXBorder BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Width="3" Margin="1,2,1,2" cs:Name="Border_0022" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;289;22" />
+                    <dx:DXBorder BorderBrush="#3FFFFFFF" BorderThickness="1,1,0,0" cs:Name="Border_0023" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;290;22" />
+                </Grid>
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:RangeControlThemeKey ResourceKey=RangeBarRightResizeThumbTemplate}">
+        <Grid Width="9" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;296;10">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="NormalState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="MouseOver">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="HoverState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PressedState" Storyboard.TargetProperty="Opacity" Duration="0" To="1" />
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <dx:DXBorder Background="#FF000000" Margin="1,1,-1,-1" CornerRadius="1" Opacity="0.05" cs:Name="Border_0024" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;316;14" />
+            <dx:DXBorder x:Name="NormalState" BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Opacity="0" cs:Name="Border_0025" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;317;14">
+                <dx:DXBorder.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0827">
+                        <GradientStop Color="#FFE1EDFA" Offset="0" cs:Name="GradientStop_0039" />
+                        <GradientStop Color="#FFD1E0EF" Offset="1" cs:Name="GradientStop_0040" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.Background>
+                <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;324;18">
+                    <dx:DXBorder BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Width="3" Margin="1,2,1,2" cs:Name="Border_0026" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;325;22" />
+                    <dx:DXBorder BorderBrush="#3FFFFFFF" BorderThickness="1,1,0,0" cs:Name="Border_0027" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;326;22" />
+                </Grid>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="HoverState" BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Opacity="0" cs:Name="Border_0028" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;329;14">
+                <dx:DXBorder.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0828">
+                        <GradientStop Color="#FFF0F4FA" Offset="0" cs:Name="GradientStop_0041" />
+                        <GradientStop Color="#FFD1E0EF" Offset="1" cs:Name="GradientStop_0042" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.Background>
+                <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;336;18">
+                    <dx:DXBorder BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Width="3" Margin="1,2,1,2" cs:Name="Border_0029" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;337;22" />
+                    <dx:DXBorder BorderBrush="#3FFFFFFF" BorderThickness="1,1,0,0" cs:Name="Border_0030" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;338;22" />
+                </Grid>
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="PressedState" BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Opacity="0" cs:Name="Border_0031" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;341;14">
+                <dx:DXBorder.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" cs:Name="LinearGradientBrush_0829">
+                        <GradientStop Color="#FFCFDDEE" Offset="0" cs:Name="GradientStop_0043" />
+                        <GradientStop Color="#FFCFDDEE" Offset="1" cs:Name="GradientStop_0044" />
+                    </LinearGradientBrush>
+                </dx:DXBorder.Background>
+                <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;348;18">
+                    <dx:DXBorder BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Width="3" Margin="1,2,1,2" cs:Name="Border_0032" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;349;22" />
+                    <dx:DXBorder BorderBrush="#3FFFFFFF" BorderThickness="1,1,0,0" cs:Name="Border_0033" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;350;22" />
+                </Grid>
+            </dx:DXBorder>
+        </Grid>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:RangeControlThemeKey ResourceKey=LeftSelectionThumbTemplate}" TargetType="{x:Type Thumb}">
+        <Grid Background="Transparent" Width="15" HorizontalAlignment="Left" cs:Name="Grid_0001" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;356;10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid Width="2" HorizontalAlignment="Right" Margin="2,0,-2,0" Grid.Column="1" Opacity="0.5" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;361;14">
+                <dx:DXBorder Background="#FF000000" Opacity="0.1" cs:Name="Border_0034" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;362;18" />
+                <dx:DXBorder Background="#FF000000" Opacity="0.2" Margin="0,0,1,0" cs:Name="Border_0035" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;363;18" />
+            </Grid>
+            <dx:DXBorder x:Name="Border1" Background="#FFCFDDEE" BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Width="4" HorizontalAlignment="Right" Grid.Column="1" cs:Name="Border_0037" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;365;14">
+                <dx:DXBorder BorderBrush="#1FFFFFFF" BorderThickness="1,0,0,0" cs:Name="Border_0038" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;366;18" />
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="Border2" Background="#FF94ADCC" Padding="1,1,0,1" Width="7" Height="16" Margin="0,0,3,0" Grid.Column="1" cs:Name="Border_0039" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;368;14">
+                <dx:DXBorder x:Name="Border3" Background="#FFCFDDEE" Margin="0,0,-1,0" cs:Name="Border_0040" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;369;18">
+                    <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;370;22">
+                        <dx:DXBorder x:Name="Border4" BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Width="3" Margin="1,2,1,2" cs:Name="Border_0041" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;371;26" />
+                        <dx:DXBorder BorderBrush="#1FFFFFFF" BorderThickness="1,1,0,0" cs:Name="Border_0042" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;372;26" />
+                    </Grid>
+                </dx:DXBorder>
+            </dx:DXBorder>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=(dxer:RangeControl.OwnerRangeControl).IsSelectionMoving, RelativeSource={RelativeSource Self}}" Value="True">
+                <Setter TargetName="Border1" Property="Background" Value="#FF909090" cs:Name="Setter_0008" />
+                <Setter TargetName="Border1" Property="BorderBrush" Value="#FF666666" cs:Name="Setter_0009" />
+                <Setter TargetName="Border2" Property="Background" Value="#FF666666" cs:Name="Setter_0010" />
+                <Setter TargetName="Border3" Property="Background" Value="#FF909090" cs:Name="Setter_0011" />
+                <Setter TargetName="Border4" Property="BorderBrush" Value="#FF666666" cs:Name="Setter_0012" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <ControlTemplate x:Key="{dxt:RangeControlThemeKey ResourceKey=RightSelectionThumbTemplate}" TargetType="{x:Type Thumb}">
+        <Grid Background="Transparent" Width="15" HorizontalAlignment="Right" cs:Name="Grid_0002" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;388;10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid Width="2" HorizontalAlignment="Left" Margin="-2,0,2,0" Grid.Column="0" Opacity="0.5" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;393;14">
+                <dx:DXBorder Background="#FF000000" Opacity="0.1" cs:Name="Border_0043" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;394;18" />
+                <dx:DXBorder Background="#FF000000" Opacity="0.2" Margin="1,0,0,0" cs:Name="Border_0044" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;395;18" />
+            </Grid>
+            <dx:DXBorder x:Name="Border1" Background="#FFCFDDEE" BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Width="4" HorizontalAlignment="Left" Grid.Column="0" cs:Name="Border_0046" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;397;14">
+                <dx:DXBorder BorderBrush="#1FFFFFFF" BorderThickness="1,0,0,0" cs:Name="Border_0047" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;398;18" />
+            </dx:DXBorder>
+            <dx:DXBorder x:Name="Border2" Background="#FF94ADCC" Padding="0,1,1,1" Width="7" Height="16" Margin="3,0,0,0" Grid.Column="0" cs:Name="Border_0048" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;400;14">
+                <dx:DXBorder x:Name="Border3" Background="#FFCFDDEE" Margin="-1,0,0,0" cs:Name="Border_0049" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;401;18">
+                    <Grid dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;402;22">
+                        <dx:DXBorder x:Name="Border4" BorderBrush="#FF94ADCC" BorderThickness="1,0,1,0" Width="3" Margin="1,2,1,2" cs:Name="Border_0050" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;403;26" />
+                        <dx:DXBorder BorderBrush="#1FFFFFFF" BorderThickness="0,1,0,0" cs:Name="Border_0051" dxcore_unique_xmlns:BlendHelper2.ThemeInfo="DevExpress.Xpf.Core\DevExpress.Xpf.Core\Editors\Themes\Lemon3OfficeBlue\RangeControl.xaml;404;26" />
+                    </Grid>
+                </dx:DXBorder>
+            </dx:DXBorder>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=(dxer:RangeControl.OwnerRangeControl).IsSelectionMoving, RelativeSource={RelativeSource Self}}" Value="True">
+                <Setter TargetName="Border1" Property="Background" Value="#FF909090" cs:Name="Setter_0013" />
+                <Setter TargetName="Border1" Property="BorderBrush" Value="#FF666666" cs:Name="Setter_0014" />
+                <Setter TargetName="Border2" Property="Background" Value="#FF666666" cs:Name="Setter_0015" />
+                <Setter TargetName="Border3" Property="Background" Value="#FF909090" cs:Name="Setter_0016" />
+                <Setter TargetName="Border4" Property="BorderBrush" Value="#FF666666" cs:Name="Setter_0017" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style x:Key="{dxt:RangeControlThemeKey ResourceKey=SelectionRectangleStyle}" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#7FFFFFFF" cs:Name="Setter_0002" />
+    </Style>
+    <Style x:Key="{dxt:RangeControlThemeKey ResourceKey=OutOfRangeAreaBorderStyle}" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#BFE1EDFA" cs:Name="Setter_0003" />
+    </Style>
+    <Style x:Key="{dxt:RangeControlThemeKey ResourceKey=RangeBarOutOfRangeBorderStyle}" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#7F8CACD3" cs:Name="Setter_0004" />
+    </Style>
+    <Style x:Key="{dxt:RangeControlThemeKey ResourceKey=RangeBarOutOfSelectionBorderStyle}" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="#FFE1EDFA" cs:Name="Setter_0005" />
+    </Style>
+    <Style x:Key="{dxt:RangeControlThemeKey ResourceKey=RangeBarSelectionBorderStyle}" TargetType="{x:Type Border}">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="#FFFFFFFF" cs:Name="Setter_0006" />
+    </Style>
+    <Style x:Key="{dxt:RangeControlThemeKey ResourceKey=RangeBarBottomBorderStyle}" TargetType="{x:Type Border}">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="#FFFFFFFF" cs:Name="Setter_0007" />
+        <Setter Property="Height" Value="15" />
+    </Style>
+</ResourceDictionary>
